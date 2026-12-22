@@ -13,5 +13,5 @@ dotnet build $project -c Release -p:BepInExDir="$BepInExDirectory"
 if ($LASTEXITCODE -ne 0) { throw "dotnet build failed with exit code $LASTEXITCODE" }
 $out = Join-Path $PSScriptRoot 'bin\Release\net6.0\PotatoPlease.Coop4HandshakeProbe.dll'
 if (!(Test-Path $out)) { throw "Build output not found: $out" }
-Write-Host "Built v1.0.0: $out" -ForegroundColor Green
+Write-Host "Built v1.1.0: $out" -ForegroundColor Green
 Write-Host "Copy this DLL to: $BepInExDirectory\plugins" -ForegroundColor Cyan

@@ -1,0 +1,624 @@
+﻿# Potato Please 1.1.x - IL2CPP interop metadata (generated from BepInEx/interop/Assembly-CSharp.dll)
+# Read-only reference: types, fields, properties, methods. Method bodies are native and not included.
+
+====================================================================================================
+TYPE PotatoPeeler.Net.CoopSession : UnityEngine.MonoBehaviour []
+  PROP System.Int32 ProtocolVersion get=get_ProtocolVersion set=set_ProtocolVersion
+  PROP System.Int32 MaxPlayers get=get_MaxPlayers set=set_MaxPlayers
+  PROP PotatoPeeler.Net.CoopSession _Instance_k__BackingField get=get__Instance_k__BackingField set=set__Instance_k__BackingField
+  PROP System.Boolean _IsEditorClone_k__BackingField get=get__IsEditorClone_k__BackingField set=set__IsEditorClone_k__BackingField
+  PROP Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,System.Single> _lastHeard get=get__lastHeard set=set__lastHeard
+  PROP Il2CppSystem.Action`1<System.UInt64> PeerJoined get=get_PeerJoined set=set_PeerJoined
+  PROP Il2CppSystem.Action`1<System.UInt64> PeerLeft get=get_PeerLeft set=set_PeerLeft
+  PROP Il2CppSystem.Action`1<System.UInt64> PlayerJoined get=get_PlayerJoined set=set_PlayerJoined
+  PROP Il2CppSystem.Action`1<System.UInt64> PlayerLeft get=get_PlayerLeft set=set_PlayerLeft
+  PROP Il2CppSystem.Action RosterChanged get=get_RosterChanged set=set_RosterChanged
+  PROP Il2CppSystem.Action JoinedAsGuest get=get_JoinedAsGuest set=set_JoinedAsGuest
+  PROP Il2CppSystem.Collections.Generic.List`1<System.UInt64> _peers get=get__peers set=set__peers
+  PROP Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> _roster get=get__roster set=set__roster
+  PROP Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> _rosterScratch get=get__rosterScratch set=set__rosterScratch
+  PROP Il2CppSystem.Collections.Generic.Dictionary`2<System.Byte,Il2CppSystem.Action`2<System.UInt64,Il2CppSystem.IO.BinaryReader>> _handlers get=get__handlers set=set__handlers
+  PROP Il2CppSystem.IO.MemoryStream _outStream get=get__outStream set=set__outStream
+  PROP Il2CppSystem.IO.BinaryWriter _out get=get__out set=set__out
+  PROP Il2CppSystem.IO.MemoryStream _relayStream get=get__relayStream set=set__relayStream
+  PROP Il2CppSystem.IO.BinaryWriter _relay get=get__relay set=set__relay
+  PROP PotatoPeeler.Net.SteamTransport _steam get=get__steam set=set__steam
+  PROP PotatoPeeler.Net.LocalTransport _local get=get__local set=set__local
+  PROP PotatoPeeler.Net.ICoopTransport _active get=get__active set=set__active
+  PROP System.Boolean _argsRead get=get__argsRead set=set__argsRead
+  PROP System.UInt64 _selfId get=get__selfId set=set__selfId
+  PROP System.Byte _nextTag get=get__nextTag set=set__nextTag
+  PROP Il2CppSystem.Action VersionMismatch get=get_VersionMismatch set=set_VersionMismatch
+  PROP System.Single KickLinger get=get_KickLinger set=set_KickLinger
+  PROP Il2CppSystem.Collections.Generic.HashSet`1<System.UInt64> _kicked get=get__kicked set=set__kicked
+  PROP Il2CppSystem.Collections.Generic.List`1<Il2CppSystem.ValueTuple`2<System.UInt64,System.Single>> _kickDrops get=get__kickDrops set=set__kickDrops
+  PROP System.Boolean _LeavingKicked_k__BackingField get=get__LeavingKicked_k__BackingField set=set__LeavingKicked_k__BackingField
+  PROP Il2CppSystem.Action Kicked get=get_Kicked set=set_Kicked
+  PROP PotatoPeeler.Net.CoopNetStatsOverlay _netStats get=get__netStats set=set__netStats
+  PROP System.Boolean _leaving get=get__leaving set=set__leaving
+  PROP Il2CppSystem.Action HostLost get=get_HostLost set=set_HostLost
+  PROP PotatoPeeler.Net.CoopSession Instance get=get_Instance set=set_Instance
+  PROP System.Boolean InLobby get=get_InLobby set=
+  PROP System.Boolean HasPeers get=get_HasPeers set=
+  PROP System.Boolean IsHost get=get_IsHost set=
+  PROP System.Boolean IsGuest get=get_IsGuest set=
+  PROP System.Boolean SharesSaveFolder get=get_SharesSaveFolder set=
+  PROP System.Boolean OnSteam get=get_OnSteam set=
+  PROP System.Boolean IsEditorClone get=get_IsEditorClone set=
+  PROP Il2CppSystem.Collections.Generic.IReadOnlyList`1<System.UInt64> Peers get=get_Peers set=
+  PROP Il2CppSystem.Collections.Generic.IReadOnlyList`1<PotatoPeeler.Net.CoopMember> Roster get=get_Roster set=
+  PROP System.Int32 TeamSize get=get_TeamSize set=
+  PROP System.UInt64 LocalId get=get_LocalId set=
+  PROP System.UInt64 HostId get=get_HostId set=
+  PROP System.Byte LocalTag get=get_LocalTag set=
+  PROP System.Boolean DevShortcuts get=get_DevShortcuts set=
+  PROP System.Boolean LeavingKicked get=get_LeavingKicked set=set_LeavingKicked
+  PROP System.Boolean CanInvite get=get_CanInvite set=
+  METHOD System.Void .cctor()
+  METHOD PotatoPeeler.Net.CoopSession get_Instance()
+  METHOD System.Void set_Instance(PotatoPeeler.Net.CoopSession value)
+  METHOD System.Boolean get_InLobby()
+  METHOD System.Boolean get_HasPeers()
+  METHOD System.Boolean get_IsHost()
+  METHOD System.Boolean get_IsGuest()
+  METHOD System.Boolean get_SharesSaveFolder()
+  METHOD System.Boolean get_OnSteam()
+  METHOD System.Boolean get_IsEditorClone()
+  METHOD Il2CppSystem.Collections.Generic.IReadOnlyList`1<System.UInt64> get_Peers()
+  METHOD System.Single LastHeardFrom(System.UInt64 peer)
+  METHOD System.Boolean TryGetLink(System.UInt64 peer, PotatoPeeler.Net.CoopLinkStatus& status)
+  METHOD Il2CppSystem.Collections.Generic.IReadOnlyList`1<PotatoPeeler.Net.CoopMember> get_Roster()
+  METHOD System.Int32 get_TeamSize()
+  METHOD System.UInt64 get_LocalId()
+  METHOD System.UInt64 get_HostId()
+  METHOD System.Byte get_LocalTag()
+  METHOD System.Void add_PeerJoined(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void remove_PeerJoined(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void add_PeerLeft(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void remove_PeerLeft(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void add_PlayerJoined(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void remove_PlayerJoined(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void add_PlayerLeft(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void remove_PlayerLeft(Il2CppSystem.Action`1<System.UInt64> value)
+  METHOD System.Void add_RosterChanged(Il2CppSystem.Action value)
+  METHOD System.Void remove_RosterChanged(Il2CppSystem.Action value)
+  METHOD System.Void add_JoinedAsGuest(Il2CppSystem.Action value)
+  METHOD System.Void remove_JoinedAsGuest(Il2CppSystem.Action value)
+  METHOD System.Void ResetStatics()
+  METHOD System.Void Bootstrap()
+  METHOD System.Boolean get_DevShortcuts()
+  METHOD System.Void add_VersionMismatch(Il2CppSystem.Action value)
+  METHOD System.Void remove_VersionMismatch(Il2CppSystem.Action value)
+  METHOD System.Void NoteVersionMismatch()
+  METHOD System.Void Awake()
+  METHOD System.Void OnDestroy()
+  METHOD System.Void Update()
+  METHOD System.Boolean get_LeavingKicked()
+  METHOD System.Void set_LeavingKicked(System.Boolean value)
+  METHOD System.Void add_Kicked(Il2CppSystem.Action value)
+  METHOD System.Void remove_Kicked(Il2CppSystem.Action value)
+  METHOD System.Void Kick(System.UInt64 peer)
+  METHOD System.Boolean IsKicked(System.UInt64 peer)
+  METHOD System.Void TellKicked(System.UInt64 peer)
+  METHOD System.Void DropKicked()
+  METHOD System.Void ToggleNetStats()
+  METHOD System.Boolean get_CanInvite()
+  METHOD System.Void HostOnSteam()
+  METHOD System.Void OpenSteamLobbyQuietly()
+  METHOD System.Void HostLocal()
+  METHOD System.Void JoinLocal()
+  METHOD System.Void Leave()
+  METHOD System.Void add_HostLost(Il2CppSystem.Action value)
+  METHOD System.Void remove_HostLost(Il2CppSystem.Action value)
+  METHOD System.String NameOf(System.UInt64 peer)
+  METHOD System.Int32 SlotOf(System.UInt64 id)
+  METHOD System.Byte TagOf(System.UInt64 id)
+  METHOD System.Boolean IsMember(System.UInt64 id)
+  METHOD System.Void Activate(PotatoPeeler.Net.ICoopTransport transport)
+  METHOD System.Void PotatoPeeler_Net_ICoopTransportSink_OnSessionStarted(PotatoPeeler.Net.ICoopTransport transport)
+  METHOD System.Void PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 peer)
+  METHOD System.Void PotatoPeeler_Net_ICoopTransportSink_OnPeerLeft(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 peer)
+  METHOD System.Void PotatoPeeler_Net_ICoopTransportSink_OnJoinedAsGuest(PotatoPeeler.Net.ICoopTransport transport)
+  METHOD System.Void PotatoPeeler_Net_ICoopTransportSink_OnMessage(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 from, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> data, System.Int32 length)
+  METHOD System.Void Dispatch(System.UInt64 from, System.Byte type, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Boolean Relayed(System.Byte type)
+  METHOD System.Boolean Unreliable(System.Byte type)
+  METHOD System.Void Forward(System.UInt64 origin, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> data, System.Int32 length, System.Boolean reliable)
+  METHOD System.Byte FreeSlot()
+  METHOD System.Byte NextTag()
+  METHOD System.Void SendRoster()
+  METHOD System.Void ReadRoster(Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Void ClearRoster()
+  METHOD System.Void SetRoster(Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> next)
+  METHOD System.Boolean Contains(Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> list, System.UInt64 id)
+  METHOD System.Void Handle(PotatoPeeler.Net.CoopMessage type, Il2CppSystem.Action`2<System.UInt64,Il2CppSystem.IO.BinaryReader> handler)
+  METHOD Il2CppSystem.IO.BinaryWriter Begin(PotatoPeeler.Net.CoopMessage type)
+  METHOD System.Void SendToAll(System.Boolean reliable)
+  METHOD System.Boolean Send(System.UInt64 to, System.Boolean reliable)
+  METHOD System.Void .ctor()
+  METHOD System.Void .ctor(System.IntPtr pointer)
+  METHOD System.Int32 get_ProtocolVersion()
+  METHOD System.Void set_ProtocolVersion(System.Int32 )
+  METHOD System.Int32 get_MaxPlayers()
+  METHOD System.Void set_MaxPlayers(System.Int32 )
+  METHOD PotatoPeeler.Net.CoopSession get__Instance_k__BackingField()
+  METHOD System.Void set__Instance_k__BackingField(PotatoPeeler.Net.CoopSession )
+  METHOD System.Boolean get__IsEditorClone_k__BackingField()
+  METHOD System.Void set__IsEditorClone_k__BackingField(System.Boolean )
+  METHOD Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,System.Single> get__lastHeard()
+  METHOD System.Void set__lastHeard(Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,System.Single> )
+  METHOD Il2CppSystem.Action`1<System.UInt64> get_PeerJoined()
+  METHOD System.Void set_PeerJoined(Il2CppSystem.Action`1<System.UInt64> )
+  METHOD Il2CppSystem.Action`1<System.UInt64> get_PeerLeft()
+  METHOD System.Void set_PeerLeft(Il2CppSystem.Action`1<System.UInt64> )
+  METHOD Il2CppSystem.Action`1<System.UInt64> get_PlayerJoined()
+  METHOD System.Void set_PlayerJoined(Il2CppSystem.Action`1<System.UInt64> )
+  METHOD Il2CppSystem.Action`1<System.UInt64> get_PlayerLeft()
+  METHOD System.Void set_PlayerLeft(Il2CppSystem.Action`1<System.UInt64> )
+  METHOD Il2CppSystem.Action get_RosterChanged()
+  METHOD System.Void set_RosterChanged(Il2CppSystem.Action )
+  METHOD Il2CppSystem.Action get_JoinedAsGuest()
+  METHOD System.Void set_JoinedAsGuest(Il2CppSystem.Action )
+  METHOD Il2CppSystem.Collections.Generic.List`1<System.UInt64> get__peers()
+  METHOD System.Void set__peers(Il2CppSystem.Collections.Generic.List`1<System.UInt64> )
+  METHOD Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> get__roster()
+  METHOD System.Void set__roster(Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> )
+  METHOD Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> get__rosterScratch()
+  METHOD System.Void set__rosterScratch(Il2CppSystem.Collections.Generic.List`1<PotatoPeeler.Net.CoopMember> )
+  METHOD Il2CppSystem.Collections.Generic.Dictionary`2<System.Byte,Il2CppSystem.Action`2<System.UInt64,Il2CppSystem.IO.BinaryReader>> get__handlers()
+  METHOD System.Void set__handlers(Il2CppSystem.Collections.Generic.Dictionary`2<System.Byte,Il2CppSystem.Action`2<System.UInt64,Il2CppSystem.IO.BinaryReader>> )
+  METHOD Il2CppSystem.IO.MemoryStream get__outStream()
+  METHOD System.Void set__outStream(Il2CppSystem.IO.MemoryStream )
+  METHOD Il2CppSystem.IO.BinaryWriter get__out()
+  METHOD System.Void set__out(Il2CppSystem.IO.BinaryWriter )
+  METHOD Il2CppSystem.IO.MemoryStream get__relayStream()
+  METHOD System.Void set__relayStream(Il2CppSystem.IO.MemoryStream )
+  METHOD Il2CppSystem.IO.BinaryWriter get__relay()
+  METHOD System.Void set__relay(Il2CppSystem.IO.BinaryWriter )
+  METHOD PotatoPeeler.Net.SteamTransport get__steam()
+  METHOD System.Void set__steam(PotatoPeeler.Net.SteamTransport )
+  METHOD PotatoPeeler.Net.LocalTransport get__local()
+  METHOD System.Void set__local(PotatoPeeler.Net.LocalTransport )
+  METHOD PotatoPeeler.Net.ICoopTransport get__active()
+  METHOD System.Void set__active(PotatoPeeler.Net.ICoopTransport )
+  METHOD System.Boolean get__argsRead()
+  METHOD System.Void set__argsRead(System.Boolean )
+  METHOD System.UInt64 get__selfId()
+  METHOD System.Void set__selfId(System.UInt64 )
+  METHOD System.Byte get__nextTag()
+  METHOD System.Void set__nextTag(System.Byte )
+  METHOD Il2CppSystem.Action get_VersionMismatch()
+  METHOD System.Void set_VersionMismatch(Il2CppSystem.Action )
+  METHOD System.Single get_KickLinger()
+  METHOD System.Void set_KickLinger(System.Single )
+  METHOD Il2CppSystem.Collections.Generic.HashSet`1<System.UInt64> get__kicked()
+  METHOD System.Void set__kicked(Il2CppSystem.Collections.Generic.HashSet`1<System.UInt64> )
+  METHOD Il2CppSystem.Collections.Generic.List`1<Il2CppSystem.ValueTuple`2<System.UInt64,System.Single>> get__kickDrops()
+  METHOD System.Void set__kickDrops(Il2CppSystem.Collections.Generic.List`1<Il2CppSystem.ValueTuple`2<System.UInt64,System.Single>> )
+  METHOD System.Boolean get__LeavingKicked_k__BackingField()
+  METHOD System.Void set__LeavingKicked_k__BackingField(System.Boolean )
+  METHOD Il2CppSystem.Action get_Kicked()
+  METHOD System.Void set_Kicked(Il2CppSystem.Action )
+  METHOD PotatoPeeler.Net.CoopNetStatsOverlay get__netStats()
+  METHOD System.Void set__netStats(PotatoPeeler.Net.CoopNetStatsOverlay )
+  METHOD System.Boolean get__leaving()
+  METHOD System.Void set__leaving(System.Boolean )
+  METHOD Il2CppSystem.Action get_HostLost()
+  METHOD System.Void set_HostLost(Il2CppSystem.Action )
+  TYPE PotatoPeeler.Net.CoopSession/__c : Il2CppSystem.Object []
+    PROP PotatoPeeler.Net.CoopSession/__c __9 get=get___9 set=set___9
+    PROP Il2CppSystem.Comparison`1<PotatoPeeler.Net.CoopMember> __9__125_0 get=get___9__125_0 set=set___9__125_0
+    METHOD System.Void .cctor()
+    METHOD System.Void .ctor()
+    METHOD System.Int32 _SetRoster_b__125_0(PotatoPeeler.Net.CoopMember a, PotatoPeeler.Net.CoopMember b)
+    METHOD System.Void .ctor(System.IntPtr pointer)
+    METHOD PotatoPeeler.Net.CoopSession/__c get___9()
+    METHOD System.Void set___9(PotatoPeeler.Net.CoopSession/__c )
+    METHOD Il2CppSystem.Comparison`1<PotatoPeeler.Net.CoopMember> get___9__125_0()
+    METHOD System.Void set___9__125_0(Il2CppSystem.Comparison`1<PotatoPeeler.Net.CoopMember> )
+  TYPE PotatoPeeler.Net.CoopSession/__c__DisplayClass113_0 : Il2CppSystem.Object []
+    PROP System.UInt64 peer get=get_peer set=set_peer
+    METHOD System.Void .cctor()
+    METHOD System.Void .ctor()
+    METHOD System.Boolean _PotatoPeeler_Net_ICoopTransportSink_OnPeerLeft_b__0(Il2CppSystem.ValueTuple`2<System.UInt64,System.Single> d)
+    METHOD System.Boolean _PotatoPeeler_Net_ICoopTransportSink_OnPeerLeft_b__1(PotatoPeeler.Net.CoopMember m)
+    METHOD System.Void .ctor(System.IntPtr pointer)
+    METHOD System.UInt64 get_peer()
+    METHOD System.Void set_peer(System.UInt64 )
+
+====================================================================================================
+TYPE PotatoPeeler.Net.SteamTransport : Il2CppSystem.Object []
+  PROP System.Int32 Channel get=get_Channel set=set_Channel
+  PROP System.String VersionKey get=get_VersionKey set=set_VersionKey
+  PROP System.Int32 SendBufferBytes get=get_SendBufferBytes set=set_SendBufferBytes
+  PROP PotatoPeeler.Net.ICoopTransportSink _sink get=get__sink set=set__sink
+  PROP Il2CppSystem.Collections.Generic.List`1<Steamworks.CSteamID> _members get=get__members set=set__members
+  PROP Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.IntPtr> _inbox get=get__inbox set=set__inbox
+  PROP Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> _inBuffer get=get__inBuffer set=set__inBuffer
+  PROP System.IntPtr _sendBuffer get=get__sendBuffer set=set__sendBuffer
+  PROP System.Int32 _sendCapacity get=get__sendCapacity set=set__sendCapacity
+  PROP Steamworks.CSteamID _self get=get__self set=set__self
+  PROP Steamworks.CSteamID _lobby get=get__lobby set=set__lobby
+  PROP System.Boolean _isHost get=get__isHost set=set__isHost
+  PROP System.Boolean _inviteAfterCreate get=get__inviteAfterCreate set=set__inviteAfterCreate
+  PROP System.Single _hostBrokenAt get=get__hostBrokenAt set=set__hostBrokenAt
+  PROP System.Single HostBrokenGrace get=get_HostBrokenGrace set=set_HostBrokenGrace
+  PROP Steamworks.Callback`1<Steamworks.GameLobbyJoinRequested_t> _onJoinRequested get=get__onJoinRequested set=set__onJoinRequested
+  PROP Steamworks.Callback`1<Steamworks.LobbyEnter_t> _onLobbyEnter get=get__onLobbyEnter set=set__onLobbyEnter
+  PROP Steamworks.Callback`1<Steamworks.LobbyChatUpdate_t> _onLobbyChat get=get__onLobbyChat set=set__onLobbyChat
+  PROP Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionRequest_t> _onSessionRequest get=get__onSessionRequest set=set__onSessionRequest
+  PROP Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionFailed_t> _onSessionFailed get=get__onSessionFailed set=set__onSessionFailed
+  PROP Steamworks.CallResult`1<Steamworks.LobbyCreated_t> _onLobbyCreated get=get__onLobbyCreated set=set__onLobbyCreated
+  PROP System.Boolean InSession get=get_InSession set=
+  PROP System.Boolean IsHost get=get_IsHost set=
+  PROP System.Boolean SharesSaveFolder get=get_SharesSaveFolder set=
+  PROP System.UInt64 SelfId get=get_SelfId set=
+  METHOD System.Void .cctor()
+  METHOD System.Boolean get_InSession()
+  METHOD System.Boolean get_IsHost()
+  METHOD System.Boolean get_SharesSaveFolder()
+  METHOD System.UInt64 get_SelfId()
+  METHOD System.Void .ctor(PotatoPeeler.Net.ICoopTransportSink sink)
+  METHOD System.String NameOf(System.UInt64 peer)
+  METHOD System.Void Drop(System.UInt64 peer)
+  METHOD System.Void HostAndInvite(System.Boolean invite)
+  METHOD System.Void Join(Steamworks.CSteamID lobby)
+  METHOD System.Void Leave()
+  METHOD System.Void Dispose()
+  METHOD System.Void OnLobbyCreated(Steamworks.LobbyCreated_t result, System.Boolean ioFailure)
+  METHOD System.Void OnJoinRequested(Steamworks.GameLobbyJoinRequested_t request)
+  METHOD System.Void OnLobbyEnter(Steamworks.LobbyEnter_t entered)
+  METHOD System.Void OnLobbyChat(Steamworks.LobbyChatUpdate_t update)
+  METHOD System.Void AddMember(Steamworks.CSteamID who)
+  METHOD System.Void DropMember(Steamworks.CSteamID who)
+  METHOD System.Void OnSessionRequest(Steamworks.SteamNetworkingMessagesSessionRequest_t request)
+  METHOD System.Void OnSessionFailed(Steamworks.SteamNetworkingMessagesSessionFailed_t failed)
+  METHOD System.Void RaiseSendBuffer()
+  METHOD System.Boolean Send(System.UInt64 to, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> data, System.Int32 length, System.Boolean reliable)
+  METHOD System.Boolean TryGetLink(System.UInt64 peer, PotatoPeeler.Net.CoopLinkStatus& status)
+  METHOD System.Void Poll()
+  METHOD System.Void NoteHostBroken(Steamworks.CSteamID who)
+  METHOD System.Void LeaveIfHostBroken()
+  METHOD System.Void .ctor(System.IntPtr pointer)
+  METHOD System.Int32 get_Channel()
+  METHOD System.Void set_Channel(System.Int32 )
+  METHOD System.String get_VersionKey()
+  METHOD System.Void set_VersionKey(System.String )
+  METHOD System.Int32 get_SendBufferBytes()
+  METHOD System.Void set_SendBufferBytes(System.Int32 )
+  METHOD PotatoPeeler.Net.ICoopTransportSink get__sink()
+  METHOD System.Void set__sink(PotatoPeeler.Net.ICoopTransportSink )
+  METHOD Il2CppSystem.Collections.Generic.List`1<Steamworks.CSteamID> get__members()
+  METHOD System.Void set__members(Il2CppSystem.Collections.Generic.List`1<Steamworks.CSteamID> )
+  METHOD Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.IntPtr> get__inbox()
+  METHOD System.Void set__inbox(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.IntPtr> )
+  METHOD Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> get__inBuffer()
+  METHOD System.Void set__inBuffer(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> )
+  METHOD System.IntPtr get__sendBuffer()
+  METHOD System.Void set__sendBuffer(System.IntPtr )
+  METHOD System.Int32 get__sendCapacity()
+  METHOD System.Void set__sendCapacity(System.Int32 )
+  METHOD Steamworks.CSteamID get__self()
+  METHOD System.Void set__self(Steamworks.CSteamID )
+  METHOD Steamworks.CSteamID get__lobby()
+  METHOD System.Void set__lobby(Steamworks.CSteamID )
+  METHOD System.Boolean get__isHost()
+  METHOD System.Void set__isHost(System.Boolean )
+  METHOD System.Boolean get__inviteAfterCreate()
+  METHOD System.Void set__inviteAfterCreate(System.Boolean )
+  METHOD System.Single get__hostBrokenAt()
+  METHOD System.Void set__hostBrokenAt(System.Single )
+  METHOD System.Single get_HostBrokenGrace()
+  METHOD System.Void set_HostBrokenGrace(System.Single )
+  METHOD Steamworks.Callback`1<Steamworks.GameLobbyJoinRequested_t> get__onJoinRequested()
+  METHOD System.Void set__onJoinRequested(Steamworks.Callback`1<Steamworks.GameLobbyJoinRequested_t> )
+  METHOD Steamworks.Callback`1<Steamworks.LobbyEnter_t> get__onLobbyEnter()
+  METHOD System.Void set__onLobbyEnter(Steamworks.Callback`1<Steamworks.LobbyEnter_t> )
+  METHOD Steamworks.Callback`1<Steamworks.LobbyChatUpdate_t> get__onLobbyChat()
+  METHOD System.Void set__onLobbyChat(Steamworks.Callback`1<Steamworks.LobbyChatUpdate_t> )
+  METHOD Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionRequest_t> get__onSessionRequest()
+  METHOD System.Void set__onSessionRequest(Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionRequest_t> )
+  METHOD Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionFailed_t> get__onSessionFailed()
+  METHOD System.Void set__onSessionFailed(Steamworks.Callback`1<Steamworks.SteamNetworkingMessagesSessionFailed_t> )
+  METHOD Steamworks.CallResult`1<Steamworks.LobbyCreated_t> get__onLobbyCreated()
+  METHOD System.Void set__onLobbyCreated(Steamworks.CallResult`1<Steamworks.LobbyCreated_t> )
+
+====================================================================================================
+TYPE PotatoPeeler.Net.ICoopTransport : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase []
+  PROP System.Boolean InSession get=get_InSession set=
+  PROP System.Boolean IsHost get=get_IsHost set=
+  PROP System.Boolean SharesSaveFolder get=get_SharesSaveFolder set=
+  PROP System.UInt64 SelfId get=get_SelfId set=
+  METHOD System.Void .cctor()
+  METHOD System.Boolean get_InSession()
+  METHOD System.Boolean get_IsHost()
+  METHOD System.Boolean get_SharesSaveFolder()
+  METHOD System.UInt64 get_SelfId()
+  METHOD System.String NameOf(System.UInt64 peer)
+  METHOD System.Boolean Send(System.UInt64 to, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> data, System.Int32 length, System.Boolean reliable)
+  METHOD System.Void Drop(System.UInt64 peer)
+  METHOD System.Void Poll()
+  METHOD System.Boolean TryGetLink(System.UInt64 peer, PotatoPeeler.Net.CoopLinkStatus& status)
+  METHOD System.Void Leave()
+  METHOD System.Void Dispose()
+  METHOD System.Void .ctor(System.IntPtr pointer)
+
+====================================================================================================
+TYPE PotatoPeeler.Net.ICoopTransportSink : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase []
+  METHOD System.Void .cctor()
+  METHOD System.Void OnSessionStarted(PotatoPeeler.Net.ICoopTransport transport)
+  METHOD System.Void OnPeerJoined(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 peer)
+  METHOD System.Void OnPeerLeft(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 peer)
+  METHOD System.Void OnMessage(PotatoPeeler.Net.ICoopTransport transport, System.UInt64 from, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray`1<System.Byte> data, System.Int32 length)
+  METHOD System.Void OnJoinedAsGuest(PotatoPeeler.Net.ICoopTransport transport)
+  METHOD System.Void .ctor(System.IntPtr pointer)
+
+====================================================================================================
+TYPE PotatoPeeler.Net.CoopMember : Il2CppSystem.ValueType []
+  PROP System.UInt64 Id get=get_Id set=set_Id
+  PROP System.Byte Slot get=get_Slot set=set_Slot
+  PROP System.Byte Tag get=get_Tag set=set_Tag
+  PROP System.String Name get=get_Name set=set_Name
+  METHOD System.Void .cctor()
+  METHOD System.Void .ctor(System.UInt64 id, System.Byte slot, System.Byte tag, System.String name)
+  METHOD System.Void .ctor(System.IntPtr pointer)
+  METHOD System.Void .ctor()
+  METHOD System.UInt64 get_Id()
+  METHOD System.Void set_Id(System.UInt64 )
+  METHOD System.Byte get_Slot()
+  METHOD System.Void set_Slot(System.Byte )
+  METHOD System.Byte get_Tag()
+  METHOD System.Void set_Tag(System.Byte )
+  METHOD System.String get_Name()
+  METHOD System.Void set_Name(System.String )
+
+====================================================================================================
+TYPE PotatoPeeler.Net.CoopPlayers : UnityEngine.MonoBehaviour []
+  PROP System.Single SendInterval get=get_SendInterval set=set_SendInterval
+  PROP Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,PotatoPeeler.Net.RemotePlayer> _remotes get=get__remotes set=set__remotes
+  PROP PotatoPeeler.Net.CoopSession _session get=get__session set=set__session
+  PROP System.Single _nextSend get=get__nextSend set=set__nextSend
+  PROP PotatoPeeler.Player _bound get=get__bound set=set__bound
+  PROP PotatoPeeler.PlayerFootsteps _footsteps get=get__footsteps set=set__footsteps
+  PROP PotatoPeeler.CoughAffliction _cough get=get__cough set=set__cough
+  PROP PotatoPeeler.Net.LocalShadowBody _shadowBody get=get__shadowBody set=set__shadowBody
+  PROP PotatoPeeler.Net.CoopPotatoes _potatoes get=get__potatoes set=set__potatoes
+  PROP System.Byte FlagReading get=get_FlagReading set=set_FlagReading
+  PROP System.Byte FlagSmoking get=get_FlagSmoking set=set_FlagSmoking
+  PROP System.Byte FlagDrawing get=get_FlagDrawing set=set_FlagDrawing
+  PROP System.Byte FlagDown get=get_FlagDown set=set_FlagDown
+  PROP System.Byte FlagShot get=get_FlagShot set=set_FlagShot
+  PROP System.Byte FlagBlast get=get_FlagBlast set=set_FlagBlast
+  PROP System.Byte FlagCrouched get=get_FlagCrouched set=set_FlagCrouched
+  PROP System.Byte FlagAirborne get=get_FlagAirborne set=set_FlagAirborne
+  PROP System.Byte MoreHanging get=get_MoreHanging set=set_MoreHanging
+  METHOD System.Void .cctor()
+  METHOD System.Void Start()
+  METHOD System.Void OnDestroy()
+  METHOD System.Void KeepShadowBody(PotatoPeeler.Player local)
+  METHOD PotatoPeeler.Player LocalInWorld()
+  METHOD System.Void Bind(PotatoPeeler.Player player)
+  METHOD System.Void LateUpdate()
+  METHOD System.Void SendPeelBlade()
+  METHOD System.Void OnPeelBlade(System.UInt64 from, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Void OnPose(System.UInt64 from, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Byte PoseFlags(PotatoPeeler.Player local, System.Boolean drivesCrane)
+  METHOD PotatoPeeler.Net.RemotePlayer RemoteFor(System.UInt64 peer, System.Boolean create)
+  METHOD PotatoPeeler.Net.RemotePlayer Find(System.UInt64 peer)
+  METHOD System.Void OnPlayerLeft(System.UInt64 who)
+  METHOD System.Void OnLocalStep(System.Boolean landing, System.Boolean snow, System.Single volume)
+  METHOD System.Void OnStep(System.UInt64 from, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Void OnLocalCough()
+  METHOD System.Void OnCough(System.UInt64 from, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Void .ctor()
+  METHOD System.Void .ctor(System.IntPtr pointer)
+  METHOD System.Single get_SendInterval()
+  METHOD System.Void set_SendInterval(System.Single )
+  METHOD Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,PotatoPeeler.Net.RemotePlayer> get__remotes()
+  METHOD System.Void set__remotes(Il2CppSystem.Collections.Generic.Dictionary`2<System.UInt64,PotatoPeeler.Net.RemotePlayer> )
+  METHOD PotatoPeeler.Net.CoopSession get__session()
+  METHOD System.Void set__session(PotatoPeeler.Net.CoopSession )
+  METHOD System.Single get__nextSend()
+  METHOD System.Void set__nextSend(System.Single )
+  METHOD PotatoPeeler.Player get__bound()
+  METHOD System.Void set__bound(PotatoPeeler.Player )
+  METHOD PotatoPeeler.PlayerFootsteps get__footsteps()
+  METHOD System.Void set__footsteps(PotatoPeeler.PlayerFootsteps )
+  METHOD PotatoPeeler.CoughAffliction get__cough()
+  METHOD System.Void set__cough(PotatoPeeler.CoughAffliction )
+  METHOD PotatoPeeler.Net.LocalShadowBody get__shadowBody()
+  METHOD System.Void set__shadowBody(PotatoPeeler.Net.LocalShadowBody )
+  METHOD PotatoPeeler.Net.CoopPotatoes get__potatoes()
+  METHOD System.Void set__potatoes(PotatoPeeler.Net.CoopPotatoes )
+  METHOD System.Byte get_FlagReading()
+  METHOD System.Void set_FlagReading(System.Byte )
+  METHOD System.Byte get_FlagSmoking()
+  METHOD System.Void set_FlagSmoking(System.Byte )
+  METHOD System.Byte get_FlagDrawing()
+  METHOD System.Void set_FlagDrawing(System.Byte )
+  METHOD System.Byte get_FlagDown()
+  METHOD System.Void set_FlagDown(System.Byte )
+  METHOD System.Byte get_FlagShot()
+  METHOD System.Void set_FlagShot(System.Byte )
+  METHOD System.Byte get_FlagBlast()
+  METHOD System.Void set_FlagBlast(System.Byte )
+  METHOD System.Byte get_FlagCrouched()
+  METHOD System.Void set_FlagCrouched(System.Byte )
+  METHOD System.Byte get_FlagAirborne()
+  METHOD System.Void set_FlagAirborne(System.Byte )
+  METHOD System.Byte get_MoreHanging()
+  METHOD System.Void set_MoreHanging(System.Byte )
+
+====================================================================================================
+TYPE PotatoPeeler.Net.CoopMessage : System.Enum []
+  FIELD System.Byte value__
+  FIELD PotatoPeeler.Net.CoopMessage Hello
+  FIELD PotatoPeeler.Net.CoopMessage Pose
+  FIELD PotatoPeeler.Net.CoopMessage WorldRequest
+  FIELD PotatoPeeler.Net.CoopMessage WorldBegin
+  FIELD PotatoPeeler.Net.CoopMessage WorldChunk
+  FIELD PotatoPeeler.Net.CoopMessage PotatoSpawn
+  FIELD PotatoPeeler.Net.CoopMessage Step
+  FIELD PotatoPeeler.Net.CoopMessage Cough
+  FIELD PotatoPeeler.Net.CoopMessage PotatoGone
+  FIELD PotatoPeeler.Net.CoopMessage PotatoClear
+  FIELD PotatoPeeler.Net.CoopMessage PotatoState
+  FIELD PotatoPeeler.Net.CoopMessage PotatoReturned
+  FIELD PotatoPeeler.Net.CoopMessage PotatoClaim
+  FIELD PotatoPeeler.Net.CoopMessage PotatoCarve
+  FIELD PotatoPeeler.Net.CoopMessage PotatoFactoryPeel
+  FIELD PotatoPeeler.Net.CoopMessage Money
+  FIELD PotatoPeeler.Net.CoopMessage Count
+  FIELD PotatoPeeler.Net.CoopMessage UpgradeLevel
+  FIELD PotatoPeeler.Net.CoopMessage Decision
+  FIELD PotatoPeeler.Net.CoopMessage PileTake
+  FIELD PotatoPeeler.Net.CoopMessage MachineDrive
+  FIELD PotatoPeeler.Net.CoopMessage MachineFeed
+  FIELD PotatoPeeler.Net.CoopMessage MachineState
+  FIELD PotatoPeeler.Net.CoopMessage LetterOpen
+  FIELD PotatoPeeler.Net.CoopMessage Vote
+  FIELD PotatoPeeler.Net.CoopMessage MoneySync
+  FIELD PotatoPeeler.Net.CoopMessage PurchaseRequest
+  FIELD PotatoPeeler.Net.CoopMessage Relay
+  FIELD PotatoPeeler.Net.CoopMessage Roster
+  FIELD PotatoPeeler.Net.CoopMessage VoteResult
+  FIELD PotatoPeeler.Net.CoopMessage PotatoResync
+  FIELD PotatoPeeler.Net.CoopMessage LobbyForm
+  FIELD PotatoPeeler.Net.CoopMessage QuestObjective
+  FIELD PotatoPeeler.Net.CoopMessage LetterRead
+  FIELD PotatoPeeler.Net.CoopMessage SackRip
+  FIELD PotatoPeeler.Net.CoopMessage SackSpawn
+  FIELD PotatoPeeler.Net.CoopMessage SackState
+  FIELD PotatoPeeler.Net.CoopMessage SackClaim
+  FIELD PotatoPeeler.Net.CoopMessage SackGone
+  FIELD PotatoPeeler.Net.CoopMessage SackHello
+  FIELD PotatoPeeler.Net.CoopMessage LetterHeld
+  FIELD PotatoPeeler.Net.CoopMessage DoorState
+  FIELD PotatoPeeler.Net.CoopMessage ShavingSpawn
+  FIELD PotatoPeeler.Net.CoopMessage ShavingSweep
+  FIELD PotatoPeeler.Net.CoopMessage DustWipe
+  FIELD PotatoPeeler.Net.CoopMessage ChoiceOpen
+  FIELD PotatoPeeler.Net.CoopMessage HiddenItemFound
+  FIELD PotatoPeeler.Net.CoopMessage HiddenItemCollected
+  FIELD PotatoPeeler.Net.CoopMessage CrateSetDown
+  FIELD PotatoPeeler.Net.CoopMessage CrateVeg
+  FIELD PotatoPeeler.Net.CoopMessage CrateClaim
+  FIELD PotatoPeeler.Net.CoopMessage VillagerSetDown
+  FIELD PotatoPeeler.Net.CoopMessage StoryFlag
+  FIELD PotatoPeeler.Net.CoopMessage StoryForget
+  FIELD PotatoPeeler.Net.CoopMessage CratePaperOpen
+  FIELD PotatoPeeler.Net.CoopMessage CraneDrive
+  FIELD PotatoPeeler.Net.CoopMessage CraneState
+  FIELD PotatoPeeler.Net.CoopMessage MachinePose
+  FIELD PotatoPeeler.Net.CoopMessage BarrowState
+  FIELD PotatoPeeler.Net.CoopMessage BarrowClaim
+  FIELD PotatoPeeler.Net.CoopMessage CraneLoad
+  FIELD PotatoPeeler.Net.CoopMessage EndGame
+  FIELD PotatoPeeler.Net.CoopMessage HostLeaving
+  FIELD PotatoPeeler.Net.CoopMessage LakeStation
+  FIELD PotatoPeeler.Net.CoopMessage LakeCrateClaim
+  FIELD PotatoPeeler.Net.CoopMessage LakeCrateState
+  FIELD PotatoPeeler.Net.CoopMessage LakeCrateRest
+  FIELD PotatoPeeler.Net.CoopMessage LakeCrateContents
+  FIELD PotatoPeeler.Net.CoopMessage LakeDeliver
+  FIELD PotatoPeeler.Net.CoopMessage JeepClaim
+  FIELD PotatoPeeler.Net.CoopMessage JeepState
+  FIELD PotatoPeeler.Net.CoopMessage JeepSeat
+  FIELD PotatoPeeler.Net.CoopMessage JeepEvent
+  FIELD PotatoPeeler.Net.CoopMessage DevReset
+  FIELD PotatoPeeler.Net.CoopMessage StartGate
+  FIELD PotatoPeeler.Net.CoopMessage BucketPose
+  FIELD PotatoPeeler.Net.CoopMessage BucketLoad
+  FIELD PotatoPeeler.Net.CoopMessage ToolState
+  FIELD PotatoPeeler.Net.CoopMessage PoisonVial
+  FIELD PotatoPeeler.Net.CoopMessage Quota
+  FIELD PotatoPeeler.Net.CoopMessage RadioState
+  FIELD PotatoPeeler.Net.CoopMessage MusicMoment
+  FIELD PotatoPeeler.Net.CoopMessage CleanupState
+  FIELD PotatoPeeler.Net.CoopMessage PuppyState
+  FIELD PotatoPeeler.Net.CoopMessage WorldEvent
+  FIELD PotatoPeeler.Net.CoopMessage FloorState
+  FIELD PotatoPeeler.Net.CoopMessage RigState
+  FIELD PotatoPeeler.Net.CoopMessage Storm
+  FIELD PotatoPeeler.Net.CoopMessage StormMelt
+  FIELD PotatoPeeler.Net.CoopMessage PotatoCarvePart
+  FIELD PotatoPeeler.Net.CoopMessage PileRepile
+  FIELD PotatoPeeler.Net.CoopMessage PotatoBusy
+  FIELD PotatoPeeler.Net.CoopMessage SackAllowance
+  FIELD PotatoPeeler.Net.CoopMessage GatherCall
+  FIELD PotatoPeeler.Net.CoopMessage PotatoTug
+  FIELD PotatoPeeler.Net.CoopMessage PotatoTugEnd
+  FIELD PotatoPeeler.Net.CoopMessage QuestProgress
+  FIELD PotatoPeeler.Net.CoopMessage HiddenItemPlanted
+  FIELD PotatoPeeler.Net.CoopMessage CraneHopper
+  FIELD PotatoPeeler.Net.CoopMessage BombState
+  FIELD PotatoPeeler.Net.CoopMessage PotatoFree
+  FIELD PotatoPeeler.Net.CoopMessage PeelBlade
+  FIELD PotatoPeeler.Net.CoopMessage PotatoDenied
+  FIELD PotatoPeeler.Net.CoopMessage ComradeRawHeld
+  FIELD PotatoPeeler.Net.CoopMessage MailDesk
+  FIELD PotatoPeeler.Net.CoopMessage MailRequest
+  FIELD PotatoPeeler.Net.CoopMessage CrateVegCarve
+  FIELD PotatoPeeler.Net.CoopMessage Kicked
+  FIELD PotatoPeeler.Net.CoopMessage Voice
+  FIELD PotatoPeeler.Net.CoopMessage Slap
+  FIELD PotatoPeeler.Net.CoopMessage Cap
+  FIELD PotatoPeeler.Net.CoopMessage SmokeBreak
+  FIELD PotatoPeeler.Net.CoopMessage Darts
+  FIELD PotatoPeeler.Net.CoopMessage Ping
+  FIELD PotatoPeeler.Net.CoopMessage Emote
+  FIELD PotatoPeeler.Net.CoopMessage SlapBattle
+
+====================================================================================================
+TYPE PotatoPeeler.Net.CoopLobby : UnityEngine.MonoBehaviour []
+  PROP PotatoPeeler.Net.CoopLobby s_instance get=get_s_instance set=set_s_instance
+  PROP System.Boolean s_openShiftOrder get=get_s_openShiftOrder set=set_s_openShiftOrder
+  PROP PotatoPeeler.Net.CoopSession _session get=get__session set=set__session
+  PROP PotatoPeeler.Net.CoopWorld _world get=get__world set=set__world
+  PROP PotatoPeeler.Net.LobbyForm _published get=get__published set=set__published
+  PROP PotatoPeeler.Net.LobbyForm _HostForm_k__BackingField get=get__HostForm_k__BackingField set=set__HostForm_k__BackingField
+  PROP System.Boolean _HostStarting_k__BackingField get=get__HostStarting_k__BackingField set=set__HostStarting_k__BackingField
+  PROP Il2CppSystem.Action Changed get=get_Changed set=set_Changed
+  PROP PotatoPeeler.Net.LobbyForm HostForm get=get_HostForm set=set_HostForm
+  PROP System.Boolean HostStarting get=get_HostStarting set=set_HostStarting
+  PROP System.Boolean IsGuestInLobby get=get_IsGuestInLobby set=
+  METHOD System.Void .cctor()
+  METHOD PotatoPeeler.Net.LobbyForm get_HostForm()
+  METHOD System.Void set_HostForm(PotatoPeeler.Net.LobbyForm value)
+  METHOD System.Boolean get_HostStarting()
+  METHOD System.Void set_HostStarting(System.Boolean value)
+  METHOD System.Void add_Changed(Il2CppSystem.Action value)
+  METHOD System.Void remove_Changed(Il2CppSystem.Action value)
+  METHOD System.Boolean get_IsGuestInLobby()
+  METHOD System.Void ResetStatics()
+  METHOD System.Void RequestOpenShiftOrder()
+  METHOD System.Boolean TakeOpenRequest()
+  METHOD System.Void Awake()
+  METHOD System.Void Start()
+  METHOD System.Void OnDestroy()
+  METHOD System.Void Publish(PotatoPeeler.Net.LobbyForm form)
+  METHOD System.Void OnPeerJoined(System.UInt64 peer)
+  METHOD System.Void OnJoinedAsGuest()
+  METHOD System.Void OnPeerLeft(System.UInt64 peer)
+  METHOD System.Void OnForm(System.UInt64 from, Il2CppSystem.IO.BinaryReader reader)
+  METHOD System.Void OnWorldIncoming()
+  METHOD System.Void MarkHostStarting()
+  METHOD System.Void .ctor()
+  METHOD System.Void .ctor(System.IntPtr pointer)
+  METHOD PotatoPeeler.Net.CoopLobby get_s_instance()
+  METHOD System.Void set_s_instance(PotatoPeeler.Net.CoopLobby )
+  METHOD System.Boolean get_s_openShiftOrder()
+  METHOD System.Void set_s_openShiftOrder(System.Boolean )
+  METHOD PotatoPeeler.Net.CoopSession get__session()
+  METHOD System.Void set__session(PotatoPeeler.Net.CoopSession )
+  METHOD PotatoPeeler.Net.CoopWorld get__world()
+  METHOD System.Void set__world(PotatoPeeler.Net.CoopWorld )
+  METHOD PotatoPeeler.Net.LobbyForm get__published()
+  METHOD System.Void set__published(PotatoPeeler.Net.LobbyForm )
+  METHOD PotatoPeeler.Net.LobbyForm get__HostForm_k__BackingField()
+  METHOD System.Void set__HostForm_k__BackingField(PotatoPeeler.Net.LobbyForm )
+  METHOD System.Boolean get__HostStarting_k__BackingField()
+  METHOD System.Void set__HostStarting_k__BackingField(System.Boolean )
+  METHOD Il2CppSystem.Action get_Changed()
+  METHOD System.Void set_Changed(Il2CppSystem.Action )
+

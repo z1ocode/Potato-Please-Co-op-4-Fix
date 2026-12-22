@@ -1,6 +1,13 @@
-# Potato Please Co-op 4 — Handshake Probe v1.0.0
+# Potato Please Co-op 4 — Handshake Probe v1.1.0
 
 Отдельный диагностический BepInEx 6 / IL2CPP-плагин. **Только чтение.** Не меняет Steam-лимит, roster, массивы UI, состояние игры или сетевые сообщения.
+
+## Что нового в v1.1.0
+
+- Дополнительно перехватываются `SteamTransport.OnSessionRequest`, `OnSessionFailed`, `AddMember`, `DropMember`, `OnJoinRequested`, `HostAndInvite`, `Join`, `Leave`, `Dispose` — они закрывают разрыв между входом в Steam-лобби и созданием P2P-сессии SteamNetworkingMessages.
+- Снятие снимка сессии теперь показывает состояние `_steam` (`_isHost`, `_inviteAfterCreate`, `_self`, `_lobby`, `_members`).
+- Состав `_members` и `_peers` читается с перебором по индексу (даже если `Count` не выставлен), SteamID маскируются.
+- В `CoopSession` добавлены `HostOnSteam`, `OpenSteamLobbyQuietly`, `Leave`, `Kick`, `TellKicked`.
 
 ## Почему нужна эта версия
 
@@ -34,6 +41,16 @@ Set-ExecutionPolicy -Scope Process Bypass
 Результат:
 
 `bin\Release\net6.0\PotatoPlease.Coop4HandshakeProbe.dll`
+
+## Сборка лога для отправки
+
+Если `LogOutput.log` большой (десятки МБ), выполни:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-log.ps1
+```
+
+Скрипт оставит в `PotatoPlease_HandshakeProbe_log.txt` только строки `HandshakeProbe`, `Coop4Patch`, `Coop4 UI Patch` и `STEAM LOBBY LIMIT`.
 
 ## Установка и тест
 

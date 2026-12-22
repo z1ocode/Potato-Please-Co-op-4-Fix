@@ -15,7 +15,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "community.potatoplease.coop4handshakeprobe";
     public const string PluginName = "Potato Please Coop4 Handshake Probe";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.1.0";
 
     private const BindingFlags InstanceFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
     private const BindingFlags StaticFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
@@ -28,7 +28,8 @@ public sealed class Plugin : BasePlugin
     private static readonly HashSet<string> SessionMethods = new(StringComparer.Ordinal)
     {
         "FreeSlot", "SendRoster", "ReadRoster", "SetRoster", "SlotOf", "IsMember",
-        "Activate", "OnSessionStarted", "OnPeerJoined", "OnPeerLeft", "OnJoinedAsGuest",
+        "Activate", "HostOnSteam", "OpenSteamLobbyQuietly", "Leave", "Kick", "TellKicked",
+        "OnSessionStarted", "OnPeerJoined", "OnPeerLeft", "OnJoinedAsGuest",
         "OnMessage", "Dispatch", "Forward", "SendToAll", "Send",
         "PotatoPeeler_Net_ICoopTransportSink_OnSessionStarted",
         "PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined",
@@ -39,7 +40,9 @@ public sealed class Plugin : BasePlugin
 
     private static readonly HashSet<string> SteamCallbackMethods = new(StringComparer.Ordinal)
     {
-        "OnLobbyCreated", "OnLobbyEnter", "OnLobbyChatUpdate", "OnLobbyDataUpdate",
+        "OnLobbyCreated", "OnLobbyEnter", "OnLobbyChat", "OnLobbyChatUpdate", "OnLobbyDataUpdate",
+        "OnJoinRequested", "OnSessionRequest", "OnSessionFailed", "AddMember", "DropMember",
+        "HostAndInvite", "Join", "Leave", "Dispose", "LeaveIfHostBroken", "NoteHostBroken",
         "OnP2PSessionRequest", "OnP2PSessionConnectFail", "OnP2PSessionStateChange",
         "OnP2PConnectionFailed", "OnLobbyGameCreated", "OnLobbyKicked",
         "OnLobbyMemberStateChange", "OnLobbyChatMsg"
@@ -180,10 +183,7 @@ public sealed class Plugin : BasePlugin
                 if (ShouldDumpSession(methodName))
                     DumpSessionSnapshot("BEFORE " + methodName, __instance ?? GetSessionInstance());
             }
-            else if (methodName.StartsWith("OnLobby", StringComparison.Ordinal)
-                || methodName.Contains("P2P", StringComparison.OrdinalIgnoreCase)
-                || methodName.Contains("Peer", StringComparison.OrdinalIgnoreCase)
-                || methodName.Contains("Connection", StringComparison.OrdinalIgnoreCase))
+            else if (IsSteamStateEvent(methodName))
             {
                 DumpSessionSnapshot("BEFORE " + label + "." + methodName, GetSessionInstance());
             }
@@ -217,10 +217,7 @@ public sealed class Plugin : BasePlugin
                 if (ShouldDumpSession(methodName))
                     DumpSessionSnapshot("AFTER " + methodName, instance ?? GetSessionInstance());
             }
-            else if (methodName.StartsWith("OnLobby", StringComparison.Ordinal)
-                || methodName.Contains("P2P", StringComparison.OrdinalIgnoreCase)
-                || methodName.Contains("Peer", StringComparison.OrdinalIgnoreCase)
-                || methodName.Contains("Connection", StringComparison.OrdinalIgnoreCase))
+            else if (IsSteamStateEvent(methodName))
             {
                 DumpSessionSnapshot("AFTER " + label + "." + methodName, GetSessionInstance());
             }
@@ -231,10 +228,22 @@ public sealed class Plugin : BasePlugin
         }
     }
 
+    private static bool IsSteamStateEvent(string methodName)
+    {
+        return methodName.StartsWith("OnLobby", StringComparison.Ordinal)
+            || methodName.StartsWith("OnSession", StringComparison.Ordinal)
+            || methodName.Contains("P2P", StringComparison.OrdinalIgnoreCase)
+            || methodName.Contains("Peer", StringComparison.OrdinalIgnoreCase)
+            || methodName.Contains("Connection", StringComparison.OrdinalIgnoreCase)
+            || methodName is "OnJoinRequested" or "AddMember" or "DropMember" or "HostAndInvite"
+                or "Join" or "Leave" or "Dispose" or "LeaveIfHostBroken" or "NoteHostBroken";
+    }
+
     private static bool ShouldDumpSession(string methodName)
     {
         return methodName is "FreeSlot" or "SendRoster" or "ReadRoster" or "SetRoster"
-            or "SlotOf" or "IsMember" or "OnSessionStarted" or "OnPeerJoined" or "OnPeerLeft"
+            or "SlotOf" or "IsMember" or "HostOnSteam" or "OpenSteamLobbyQuietly" or "Leave"
+            or "OnSessionStarted" or "OnPeerJoined" or "OnPeerLeft"
             or "OnJoinedAsGuest" or "OnMessage" or "Dispatch" or "Forward" or "SendToAll" or "Send"
             || methodName.Contains("ICoopTransportSink", StringComparison.Ordinal);
     }
@@ -270,7 +279,24 @@ public sealed class Plugin : BasePlugin
         {
             var transport = ReadMember(session.GetType(), session, name);
             _plugin?.Log.LogInfo($"[HandshakeProbe:{label}] {name}={(transport == null ? "null" : transport.GetType().FullName)}");
+            if (name == "_steam" && transport != null)
+                DumpSteamTransportState(label + " _steam", transport);
         }
+    }
+
+    private static void DumpSteamTransportState(string label, object steam)
+    {
+        var type = steam.GetType();
+        foreach (var name in new[] { "_isHost", "_inviteAfterCreate", "_self", "_lobby" })
+        {
+            var value = ReadMember(type, steam, name);
+            if (value != null)
+                _plugin?.Log.LogInfo($"[HandshakeProbe:{label}] {name}={FormatValue(value)}");
+        }
+
+        var members = ReadMember(type, steam, "_members");
+        if (members != null)
+            DumpCollectionObject(label + " _members", members);
     }
 
     private static void DumpCollectionObject(string label, object collection)
@@ -287,7 +313,14 @@ public sealed class Plugin : BasePlugin
         }
         else
         {
-            items.AddRange(EnumerateItems(collection, 4));
+            for (var i = 0; i < 4; i++)
+            {
+                var (found, value) = TryGetIndexResult(collection, i);
+                if (!found) break;
+                items.Add(value);
+            }
+            if (items.Count == 0)
+                items.AddRange(EnumerateItems(collection, 4));
         }
 
         for (var i = 0; i < items.Count; i++)
@@ -297,6 +330,8 @@ public sealed class Plugin : BasePlugin
     private static string DescribeItem(object? item)
     {
         if (item == null) return "<null>";
+        if (item is string or bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal || item.GetType().IsEnum)
+            return FormatAtomic(item);
         var type = item.GetType();
         var pieces = new List<string> { type.Name };
         var names = type.GetProperties(InstanceFlags).Select(p => p.Name)
@@ -362,16 +397,21 @@ public sealed class Plugin : BasePlugin
 
     private static object? TryGetIndex(object collection, int index)
     {
+        return TryGetIndexResult(collection, index).value;
+    }
+
+    private static (bool found, object? value) TryGetIndexResult(object collection, int index)
+    {
         var type = collection.GetType();
         var value = TryGetIndexFromType(type, collection, index);
-        if (value.found) return value.value;
+        if (value.found) return value;
 
         foreach (var iface in type.GetInterfaces())
         {
             value = TryGetIndexFromType(iface, collection, index);
-            if (value.found) return value.value;
+            if (value.found) return value;
         }
-        return null;
+        return (false, null);
     }
 
     private static (bool found, object? value) TryGetIndexFromType(Type type, object collection, int index)
