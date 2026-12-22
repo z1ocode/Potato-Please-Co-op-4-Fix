@@ -2,6 +2,9 @@
 bin/
 obj/
 
+# Collected logs
+PotatoPlease_HandshakeProbe_log.txt
+
 # IDE / user files
 .vs/
 *.user
