@@ -21,7 +21,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "community.potatoplease.coop4fix";
     public const string PluginName = "Potato Please Coop4 Fix";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.0.1";
 
     private const int MaxCoopPlayers = 4;
 
@@ -98,6 +98,33 @@ public sealed class Plugin : BasePlugin
             _plugin?.Log.LogWarning("[Coop4Fix] FreeSlot not found; continuing without slot fix.");
         }
 
+        // ReadRoster reads only min(count, 2) entries from a Roster message, so every
+        // client silently drops players beyond the first two. Read and apply up to 4.
+        var readRoster = _sessionType.GetMethods(InstanceFlags)
+            .FirstOrDefault(m => m.Name == "ReadRoster" && m.GetParameters().Length == 1);
+        if (readRoster != null)
+        {
+            _harmony.Patch(readRoster, prefix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(ReadRosterFix), StaticFlags)!));
+            _plugin?.Log.LogInfo($"[Coop4Fix] Patched {FormatSignature(readRoster)}.");
+        }
+        else
+        {
+            _plugin?.Log.LogWarning("[Coop4Fix] ReadRoster not found; clients will only see 2 players in the roster.");
+        }
+
+        // get_TeamSize reports min(Roster.Count, 2) while in the lobby; allow up to 4.
+        var teamSize = _sessionType.GetMethods(StaticFlags)
+            .FirstOrDefault(m => m.Name == "get_TeamSize" && m.GetParameters().Length == 0);
+        if (teamSize != null)
+        {
+            _harmony.Patch(teamSize, postfix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(TeamSizePostfix), StaticFlags)!));
+            _plugin?.Log.LogInfo($"[Coop4Fix] Patched {FormatSignature(teamSize)}.");
+        }
+        else
+        {
+            _plugin?.Log.LogWarning("[Coop4Fix] get_TeamSize not found; continuing without team size fix.");
+        }
+
         // Keep MaxPlayers = 4 even if the older Coop4Patch is absent.
         var maxPlayers = _sessionType.GetProperty("MaxPlayers", AllFlags)?.GetMethod;
         if (maxPlayers != null)
@@ -117,6 +144,123 @@ public sealed class Plugin : BasePlugin
     private static void MaxPlayersPostfix(ref int __result)
     {
         __result = MaxCoopPlayers;
+    }
+
+    private static void TeamSizePostfix(ref int __result)
+    {
+        if (_sessionType == null) return;
+        try
+        {
+            // Only the in-lobby branch is capped at 2 in the native getter; outside the
+            // lobby it returns 1 (or the game's own value), which we leave untouched.
+            var inLobby = ReadMember(_sessionType, null, "InLobby");
+            if (!(inLobby is bool inLobbyFlag) || !inLobbyFlag) return;
+
+            var session = ReadMember(_sessionType, null, "Instance");
+            if (session == null) return;
+            var roster = ReadMember(_sessionType, session, "_roster");
+            if (roster == null) return;
+
+            var count = TryGetCount(roster);
+            if (count >= 1) __result = Math.Min(count, MaxCoopPlayers);
+        }
+        catch
+        {
+            // Keep the game's original result if anything is unavailable.
+        }
+    }
+
+    private static bool ReadRosterFix(object __instance, object[] __args)
+    {
+        if (_sessionType == null || __args.Length < 1 || __args[0] == null) return true;
+        try
+        {
+            var session = __instance;
+            var reader = __args[0];
+            var readerType = reader.GetType();
+            var readUInt64 = FindCompatibleMethod(readerType, "ReadUInt64", Array.Empty<object>())
+                ?? throw new InvalidOperationException("BinaryReader.ReadUInt64 not found");
+            var readByte = FindCompatibleMethod(readerType, "ReadByte", Array.Empty<object>())
+                ?? throw new InvalidOperationException("BinaryReader.ReadByte not found");
+            var readString = FindCompatibleMethod(readerType, "ReadString", Array.Empty<object>())
+                ?? throw new InvalidOperationException("BinaryReader.ReadString not found");
+
+            // Wire format of a Roster message (CoopMessage.Roster = 29):
+            //   UInt64 selfId (the recipient's own id, assigned by the host)
+            //   Byte count
+            //   count * [UInt64 Id, Byte Slot, Byte Tag, String Name]
+            var selfId = ToUInt64(readUInt64.Invoke(reader, null));
+            var count = Convert.ToInt32(readByte.Invoke(reader, null), CultureInfo.InvariantCulture);
+
+            var roster = ReadMember(_sessionType, session, "_roster");
+            var next = CreateEmptyList(roster);
+
+            var added = 0;
+            for (var i = 0; i < count; i++)
+            {
+                var id = ToUInt64(readUInt64.Invoke(reader, null));
+                var slot = Convert.ToByte(readByte.Invoke(reader, null), CultureInfo.InvariantCulture);
+                var tag = Convert.ToByte(readByte.Invoke(reader, null), CultureInfo.InvariantCulture);
+                var name = (readString.Invoke(reader, null) as string) ?? string.Empty;
+
+                // Always consume every record so the reader ends where the host left it.
+                if (next != null && added < MaxCoopPlayers)
+                {
+                    InvokeListAdd(next, CreateMember(id, slot, tag, name));
+                    added++;
+                }
+            }
+
+            WriteMember(_sessionType, session, "_selfId", selfId);
+            if (next != null) InvokeSessionMethod(session, "SetRoster", next);
+
+            if (count > MaxCoopPlayers)
+            {
+                LogProblem(() => _plugin?.Log.LogWarning(
+                    $"[Coop4Fix] Roster message had {count} members; kept first {MaxCoopPlayers}."));
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            LogProblem(() => _plugin?.Log.LogError("[Coop4Fix] ReadRoster fix failed: " + ex.GetBaseException()));
+            // Do not fall through to the vanilla method: it would re-read from an
+            // already partially consumed stream. Leaving the previous roster is safer.
+            return false;
+        }
+    }
+
+    private static object? CreateEmptyList(object? like)
+    {
+        var listType = like?.GetType();
+        if (listType == null) return null;
+
+        try
+        {
+            var created = Activator.CreateInstance(listType);
+            if (created != null) return created;
+        }
+        catch
+        {
+            // Fall back to copying and clearing an existing roster list below.
+        }
+
+        if (like == null) return null;
+        var copy = CopyList(like);
+        var clear = FindCompatibleMethod(copy.GetType(), "Clear", Array.Empty<object>());
+        if (clear != null)
+        {
+            clear.Invoke(copy, null);
+            return copy;
+        }
+        // Last resort: remove items one by one from the end.
+        var removeAt = FindCompatibleMethod(copy.GetType(), "RemoveAt", new object[] { 0 });
+        if (removeAt != null)
+        {
+            for (var i = TryGetCount(copy) - 1; i >= 0; i--) removeAt.Invoke(copy, new object[] { i });
+            return copy;
+        }
+        return null;
     }
 
     private static bool FreeSlotFix(object __instance, ref byte __result)

@@ -1,16 +1,18 @@
-# Potato Please Co-op 4 — Coop4 Fix v1.0.0
+# Potato Please Co-op 4 — Coop4 Fix v1.0.1
 
 Постоянный патч для Potato Please (BepInEx 6 / IL2CPP), который снимает жёсткий лимит игры в 2 игрока и позволяет играть вчетвером в одном лобби.
 
 ## Что исправляет
 
-В нативном коде игры лимит на 2 игрока зашит в трёх местах `PotatoPeeler.Net.CoopSession`:
+В нативном коде игры лимит на 2 игрока зашит в `PotatoPeeler.Net.CoopSession`:
 
 - `OnPeerJoined` — при составе из 2 и более игроков считает лобби полным и не принимает третьего/четвёртого;
 - `FreeSlot` — ищет свободный слот только среди `1..<2`;
+- `ReadRoster` — клиент читает из сообщения ростера только первых 2 игроков, поэтому 3-й и 4-й не видны в списке (и путаются слоты/аватарки в лобби);
+- `get_TeamSize` — в лобби возвращает не больше 2;
 - `MaxPlayers` — возвращает 2.
 
-Плагин заменяет эти проверки на лимит 4 (слоты 1–3) и самодостаточен: старый `PotatoPlease.Coop4Patch.dll` v0.2 для работы не нужен, но и не мешает.
+Плагин снимает все эти ограничения до 4 игроков (слоты 1–3) и самодостаточен: старый `PotatoPlease.Coop4Patch.dll` v0.2 для работы не нужен, но и не мешает.
 
 ## Установка
 
@@ -32,11 +34,13 @@
 Плагин пишет мало строк, SteamID маскируются:
 
 ```text
-[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.0]
+[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.1]
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined(ICoopTransport transport, UInt64 peer).
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Byte FreeSlot().
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void ReadRoster(BinaryReader reader).
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_TeamSize().
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_MaxPlayers().
-[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.0 ready: up to 4 players per lobby.
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.1 ready: up to 4 players per lobby.
 ```
 
 При входе третьего и четвёртого игрока хост пишет по строке:
