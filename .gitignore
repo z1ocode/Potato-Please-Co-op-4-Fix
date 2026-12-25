@@ -3,7 +3,10 @@ bin/
 obj/
 
 # Collected logs
-PotatoPlease_HandshakeProbe_log.txt
+*_log.txt
+
+# Python cache
+__pycache__/
 
 # IDE / user files
 .vs/

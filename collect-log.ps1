@@ -84,10 +84,10 @@ if (-not $LogPath) {
 if (!(Test-Path -LiteralPath $LogPath)) { throw "Log not found: $LogPath" }
 
 if (-not $OutFile) {
-    $OutFile = Join-Path $PSScriptRoot 'PotatoPlease_HandshakeProbe_log.txt'
+    $OutFile = Join-Path $PSScriptRoot 'PotatoPlease_Coop4Fix_log.txt'
 }
 
-$pattern = 'HandshakeProbe|Potato Please Co-op 4 Patch|Coop4Patch|STEAM LOBBY LIMIT|Loading \[Potato Please Coop4 UI Patch\]|SUCCESS: lobby UI|Readback: seats|Potato Please Coop4 Handshake Probe'
+$pattern = 'Coop4Fix|HandshakeProbe|Potato Please Co-op 4 Patch|Coop4Patch|STEAM LOBBY LIMIT|Potato Please Coop4 UI Patch|Potato Please Coop4 Handshake Probe'
 $hits = Select-String -Path $LogPath -Pattern $pattern -Encoding UTF8
 if (-not $hits) { throw "No probe lines found in $LogPath" }
 

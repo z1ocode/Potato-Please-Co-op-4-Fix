@@ -1,36 +1,63 @@
-# Potato Please Co-op 4 — Handshake Probe v1.1.0
+# Potato Please Co-op 4 — Coop4 Fix v1.0.0
 
-Отдельный диагностический BepInEx 6 / IL2CPP-плагин. **Только чтение.** Не меняет Steam-лимит, roster, массивы UI, состояние игры или сетевые сообщения.
+Постоянный патч для Potato Please (BepInEx 6 / IL2CPP), который снимает жёсткий лимит игры в 2 игрока и позволяет играть вчетвером в одном лобби.
 
-## Что нового в v1.1.0
+## Что исправляет
 
-- Дополнительно перехватываются `SteamTransport.OnSessionRequest`, `OnSessionFailed`, `AddMember`, `DropMember`, `OnJoinRequested`, `HostAndInvite`, `Join`, `Leave`, `Dispose` — они закрывают разрыв между входом в Steam-лобби и созданием P2P-сессии SteamNetworkingMessages.
-- Снятие снимка сессии теперь показывает состояние `_steam` (`_isHost`, `_inviteAfterCreate`, `_self`, `_lobby`, `_members`).
-- Состав `_members` и `_peers` читается с перебором по индексу (даже если `Count` не выставлен), SteamID маскируются.
-- В `CoopSession` добавлены `HostOnSteam`, `OpenSteamLobbyQuietly`, `Leave`, `Kick`, `TellKicked`.
+В нативном коде игры лимит на 2 игрока зашит в трёх местах `PotatoPeeler.Net.CoopSession`:
 
-## Почему нужна эта версия
+- `OnPeerJoined` — при составе из 2 и более игроков считает лобби полным и не принимает третьего/четвёртого;
+- `FreeSlot` — ищет свободный слот только среди `1..<2`;
+- `MaxPlayers` — возвращает 2.
 
-В предыдущих логах третий игрок успешно получил `LobbyEnter_t` с `m_EChatRoomEnterResponse=1`, после чего у него появились `InLobby=True`, `HasPeers=True`, `OnSteam=True`. Но в его фрагменте нет `ReadRoster` / `SetRoster`. У второго игрока, напротив, видны `ReadRoster` и `SetRoster(List, Count=2)`. Значит, нужно сравнить не только Steam-вход, но и игровые события `OnPeerJoined`, `OnJoinedAsGuest`, `OnMessage`, `Dispatch`, а также фактические элементы внутреннего `_roster` и `_peers`.
+Плагин заменяет эти проверки на лимит 4 (слоты 1–3) и самодостаточен: старый `PotatoPlease.Coop4Patch.dll` v0.2 для работы не нужен, но и не мешает.
 
-## Что логирует
+## Установка
 
-- `CoopSession`: `FreeSlot`, `SendRoster`, `ReadRoster`, `SetRoster`, `SlotOf`, `IsMember`, `OnSessionStarted`, `OnPeerJoined`, `OnPeerLeft`, `OnJoinedAsGuest`, `OnMessage`, `Dispatch`, `Forward`, `SendToAll`, `Send` и IL2CPP-имена явных реализаций интерфейса транспорта.
-- `SteamTransport` / `SteamMatchmaking`: `OnLobbyCreated`, `OnLobbyEnter`, `OnLobbyChatUpdate`, `OnLobbyDataUpdate`, P2P callbacks и найденные методы Peer/P2P/Connect/Disconnect.
-- Состояние сессии до и после вызовов: `IsHost`, `IsGuest`, `InLobby`, `HasPeers`, `OnSteam`, `TeamSize`, `MaxPlayers`, `LocalId`, `HostId`, `LocalTag`.
-- Публичные коллекции `Peers` / `Roster` и внутренние `_peers`, `_roster`, `_rosterScratch`, включая count и первые четыре элемента.
-- Аргументы `SetRoster`, возвращаемое значение `FreeSlot`, `SlotOf`, `IsMember`.
+1. Полностью закройте игру у всех участников.
+2. Уберите из `BepInEx/plugins` старый тестовый `PotatoPlease.Coop4HandshakeProbe.dll`, если он там есть (он патчит те же методы, вместе с новым фиксом его ставить нельзя).
+3. Положите `PotatoPlease.Coop4Fix.dll` в `BepInEx/plugins` **на всех ПК**: у хоста и у всех гостей.
+4. `PotatoPlease.Coop4Patch.dll` v0.2 и `PotatoPlease.Coop4UIExpansion.dll` v0.8 можно оставить как есть.
 
-SteamID маскируются: логируются только последние четыре цифры.
+## Как играть
 
-## Сборка
+1. Хост запускает игру, создаёт лобби (кнопка «+») и приглашает троих друзей через Steam как обычно.
+2. Гости принимают приглашение и заходят в лобби.
+3. Хост запускает смену — все четыре персонажа должны появиться в одной игре.
 
-Нужен .NET 6 SDK и локальная установка BepInEx 6.
+Никаких переменных окружения и авто-джойна в обычном запуске нет.
+
+## Что будет в логе
+
+Плагин пишет мало строк, SteamID маскируются:
+
+```text
+[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.0]
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined(ICoopTransport transport, UInt64 peer).
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Byte FreeSlot().
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_MaxPlayers().
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.0 ready: up to 4 players per lobby.
+```
+
+При входе третьего и четвёртого игрока хост пишет по строке:
+
+```text
+[Coop4Fix] Extra peer joined: peer=…4002 slot=2 tag=2 roster=2->3.
+[Coop4Fix] Extra peer joined: peer=…4004 slot=3 tag=3 roster=3->4.
+```
+
+Ошибки выводятся не чаще первых пяти.
+
+## Сборка и установка своими руками
+
+Нужен .NET 6 SDK и установленная игра с BepInEx 6.
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 .\build.ps1
 ```
+
+Скрипт соберёт `Coop4Fix\bin\Release\net6.0\PotatoPlease.Coop4Fix.dll`, удалит из `BepInEx\plugins` старый `PotatoPlease.Coop4HandshakeProbe.dll` и положит туда новый плагин. Старые `Coop4Patch.dll` и `Coop4UIExpansion.dll` скрипт не трогает.
 
 Для другого пути игры:
 
@@ -38,46 +65,24 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\build.ps1 -BepInExDirectory "F:\SteamLibrary\steamapps\common\Potato Please\BepInEx"
 ```
 
-Результат:
+Только собрать, без установки:
 
-`bin\Release\net6.0\PotatoPlease.Coop4HandshakeProbe.dll`
+```powershell
+.\build.ps1 -NoInstall
+```
 
-## Сборка лога для отправки
-
-Если `LogOutput.log` большой (десятки МБ), выполни:
+## Если нужен лог для отправки
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-log.ps1
 ```
 
-Скрипт оставит в `PotatoPlease_HandshakeProbe_log.txt` только строки `HandshakeProbe`, `Coop4Patch`, `Coop4 UI Patch` и `STEAM LOBBY LIMIT`.
-
-## Установка и тест
-
-1. Полностью закрой игру у всех участников.
-2. Удали только старый `PotatoPlease.Coop4SessionProbe.dll` v0.9, чтобы не было двойного логирования.
-3. Оставь `PotatoPlease.Coop4UIExpansion.dll` v0.8 и `Potato Please Co-op 4 Patch 0.2.0`.
-4. Положи новый `PotatoPlease.Coop4HandshakeProbe.dll` в `BepInEx/plugins` на ПК хоста, второго и третьего игроков.
-5. Запустите одну новую тестовую сессию в следующем порядке: хост создаёт лобби → второй игрок входит → третий входит → дождитесь его экрана ожидания → хост начинает игру.
-6. До выхода хоста соберите логи всех троих. Затем можно отдельно проверить выход хоста, но для главного анализа важнее лог до его выхода.
-
-Ищи строки `[HandshakeProbe:`. Пришли полные участки от первого `OnLobbyEnter` до нескольких секунд после нажатия хостом «Начать игру».
-
-## На что будем смотреть
-
-- Хост: пришёл ли `OnPeerJoined` для третьего, что вернул `FreeSlot`, стал ли `_roster.Count` равен 3 и вызывался ли `SendRoster`.
-- Третий клиент: появился ли `OnJoinedAsGuest`, был ли `ReadRoster`, что пришло в `_roster` и `_peers`.
-- Второй клиент: получил ли обновлённый roster из двух до трёх.
-- Если Steam `OnLobbyChatUpdate` видит третьего, а `OnPeerJoined` не появляется, сбой расположен между Steam membership и транспортом игры.
-- Если `OnPeerJoined` появляется и `FreeSlot` возвращает индекс, но roster остаётся 2, проблема в распределении/сборке roster.
-- Если хост отправляет roster из трёх, но третий его не читает, проблема в передаче/peer-соединении.
-
-Это диагностические развилки, а не заранее утверждённый диагноз.
+Скрипт соберёт строки плагина и старых модов в `PotatoPlease_Coop4Fix_log.txt`.
 
 ## Откат
 
-Закрой игру и удали `PotatoPlease.Coop4HandshakeProbe.dll`. Плагин ничего не записывает в сохранения и не меняет игровое состояние.
+Закройте игру и удалите `PotatoPlease.Coop4Fix.dll` из `BepInEx/plugins`. Сохранения и файлы игры плагин не меняет.
 
-## Ограничение проверки
+## Тестовый стенд
 
-В архиве исходный проект, а не готовая DLL. Я проверил структуру ZIP, но не запускал компиляцию: для неё нужны .NET SDK и локальные игровые IL2CPP-библиотеки.
+Папка `test\HandshakeProbe` — только локальный тестовый вариант для стенда Couchlink/Goldberg с авто-джойном (`COOP4_TEST_AUTOJOIN=1`). В продакшн-плагин `PotatoPlease.Coop4Fix.dll` этот код не входит. Стенд использует виртуальные геймпады для копий 1–3, поэтому клавиатура (включая `Esc`) в них не работает — это ограничение стенда, а не мода.
