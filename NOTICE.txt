@@ -1,5 +1,5 @@
 Potato Please Co-op 4 Fix (Coop4Fix)
-Copyright (c) 2026 z1ocode
+Copyright (c) 2026 z1o
 Licensed under the MIT License - see LICENSE.
 
 This is an unofficial community mod. It is not affiliated with, endorsed by,
