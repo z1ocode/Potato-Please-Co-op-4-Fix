@@ -6,6 +6,7 @@
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 - **Скачать:** [Releases](https://github.com/z1ocode/potato-please-coop-expander/releases/latest) → `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
+- **Зеркало:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **English:** [README.md](README.md)
 - **История изменений:** [CHANGELOG.md](CHANGELOG.md)
 - **Обратная связь и баг-репорты:** [Issues](https://github.com/z1ocode/potato-please-coop-expander/issues)
