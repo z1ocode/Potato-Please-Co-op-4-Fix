@@ -2,14 +2,14 @@
 
 Play **Potato Please** co-op with up to **4 players** in one lobby instead of the built-in 2.
 
-[![Latest release](https://img.shields.io/github/v/release/z1ocode/potato-please-coop-expander?label=download)](https://github.com/z1ocode/potato-please-coop-expander/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Download:** [Releases](https://github.com/z1ocode/potato-please-coop-expander/releases/latest) -> `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
+- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
 - **Mirror:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **По-русски:** [README_RU.md](README_RU.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-- **Feedback / bug reports:** [Issues](https://github.com/z1ocode/potato-please-coop-expander/issues)
+- **Feedback / bug reports:** [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues)
 
 ## What it fixes
 
@@ -71,7 +71,7 @@ When the 3rd and 4th player join, the host logs one line each:
 
 ## Feedback and bug reports
 
-Please use [Issues](https://github.com/z1ocode/potato-please-coop-expander/issues) - a bug report template is pre-filled there.
+Please use [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues) - a bug report template is pre-filled there.
 
 Useful info for any report:
 

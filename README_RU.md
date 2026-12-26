@@ -2,14 +2,14 @@
 
 Играйте в **Potato Please** в кооперативе до **4 игроков** в одном лобби вместо встроенных двух.
 
-[![Последний релиз](https://img.shields.io/github/v/release/z1ocode/potato-please-coop-expander?label=download)](https://github.com/z1ocode/potato-please-coop-expander/releases/latest)
+[![Последний релиз](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Скачать:** [Releases](https://github.com/z1ocode/potato-please-coop-expander/releases/latest) → `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
+- **Скачать:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) → `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
 - **Зеркало:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **English:** [README.md](README.md)
 - **История изменений:** [CHANGELOG.md](CHANGELOG.md)
-- **Обратная связь и баг-репорты:** [Issues](https://github.com/z1ocode/potato-please-coop-expander/issues)
+- **Обратная связь и баг-репорты:** [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues)
 
 ## Что исправляет
 
@@ -73,7 +73,7 @@ Coop4Fix пишет мало строк, SteamID маскируются:
 
 ## Обратная связь и баги
 
-Пишите в [Issues](https://github.com/z1ocode/potato-please-coop-expander/issues) — там уже готов шаблон баг-репорта.
+Пишите в [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues) — там уже готов шаблон баг-репорта.
 
 Что полезно указать:
 
