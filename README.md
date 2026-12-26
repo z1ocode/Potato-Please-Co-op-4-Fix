@@ -1,56 +1,56 @@
-# Potato Please Co-op 4 Fix
+# Potato Please Co-op 4 Fix (Coop4Fix)
 
-Play **Potato Please** co-op with up to **4 players** in one lobby instead of the built-in 2.
+Играйте в **Potato Please** в кооперативе до **4 игроков** в одном лобби вместо встроенных двух.
 
-[![Latest release](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Последний релиз](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
+[![Лицензия: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
-- **Mirror:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
-- **По-русски:** [README_RU.md](README_RU.md)
-- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-- **Feedback / bug reports:** [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues)
+- **Скачать:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) → `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
+- **Зеркало:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
+- **English:** [README_EN.md](README_EN.md)
+- **История изменений:** [CHANGELOG.md](CHANGELOG.md)
+- **Обратная связь и баг-репорты:** [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues)
 
-## What it fixes
+## Что исправляет
 
-`Potato Please` hardcodes a 2-player limit in `PotatoPeeler.Net.CoopSession`:
+В `Potato Please` лимит на 2 игрока жёстко зашит в `PotatoPeeler.Net.CoopSession`:
 
-| Method | Vanilla behaviour | With Coop4Fix |
+| Метод | Как в оригинале | С Coop4Fix |
 | --- | --- | --- |
-| `OnPeerJoined` | treats a lobby with 2+ members as full, rejects the 3rd/4th player | accepts up to 4 players |
-| `FreeSlot` | only looks for free slots `1..<2` | uses slots `1..<4` |
-| `ReadRoster` | clients read only `min(count, 2)` roster entries, so the 3rd/4th player is missing from the roster (mixed-up slots / avatars in the lobby) | clients read and apply up to 4 entries |
-| `get_TeamSize` | returns `min(Roster.Count, 2)` in the lobby | returns the real roster size, up to 4 |
-| `MaxPlayers` | returns 2 | returns 4 |
+| `OnPeerJoined` | считает лобби с 2+ игроками полным и не пускает 3-го/4-го | принимает до 4 игроков |
+| `FreeSlot` | ищет свободный слот только среди `1..<2` | использует слоты `1..<4` |
+| `ReadRoster` | клиенты читают из сообщения ростера только `min(count, 2)` записей, поэтому 3-й/4-й пропадает из списка (путаются слоты и аватарки в лобби) | клиенты читают и применяют до 4 записей |
+| `get_TeamSize` | в лобби возвращает `min(Roster.Count, 2)` | возвращает реальный размер ростера, до 4 |
+| `MaxPlayers` | возвращает 2 | возвращает 4 |
 
-The plugin only patches these methods at runtime. It does not modify game files, saves, or profiles; removing the DLL returns the game to vanilla.
+Плагин патчит только эти методы во время работы игры. Он не меняет файлы игры, сохранения и профили; после удаления DLL игра возвращается в исходное состояние.
 
-## Requirements
+## Требования
 
-- Windows x64, Steam version of **Potato Please** (tested on game build 1.1.2, December 2026).
-- [BepInEx 6 bleeding-edge](https://builds.bepinex.dev/projects/bepinex_be) for Unity IL2CPP x64 (tested with **6.0.0-be.791**). BepInEx 5 is **not** supported.
-- The mod must be installed on the **host and every guest**, same version everywhere.
+- Windows x64, Steam-версия **Potato Please** (проверено на сборке игры 1.1.2, декабрь 2026).
+- [BepInEx 6 bleeding-edge](https://builds.bepinex.dev/projects/bepinex_be) для Unity IL2CPP x64 (проверено с **6.0.0-be.791**). BepInEx 5 **не поддерживается**.
+- Мод должен стоять **у хоста и у всех гостей**, версия везде одна и та же.
 
-## Installation
+## Установка
 
-1. Install BepInEx 6 into the game folder once (if you do not have it yet): download `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.*.zip`, extract it into `...\steamapps\common\Potato Please\`, and run the game once so BepInEx generates its folders.
-2. Close the game on all PCs.
-3. Download the latest release ZIP and copy `BepInEx\plugins\PotatoPlease.Coop4Fix.dll` into `...\Potato Please\BepInEx\plugins\` on every PC.
-4. If you previously used the test plugin `PotatoPlease.Coop4HandshakeProbe.dll`, delete it from `BepInEx\plugins\` - it patches the same methods and must not be used together with Coop4Fix.
-5. The older community mods `PotatoPlease.Coop4Patch.dll` (v0.2) and `PotatoPlease.Coop4UIExpansion.dll` (v0.8) are **optional**: Coop4Fix works without them, and it does not touch them if they are present.
+1. Если BepInEx 6 ещё не установлен: скачайте `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.*.zip`, распакуйте в `...\steamapps\common\Potato Please\` и один раз запустите игру, чтобы BepInEx создал свои папки.
+2. Полностью закройте игру на всех ПК.
+3. Скачайте последний релизный ZIP и положите `BepInEx\plugins\PotatoPlease.Coop4Fix.dll` в `...\Potato Please\BepInEx\plugins\` на каждом ПК.
+4. Если раньше ставили тестовый `PotatoPlease.Coop4HandshakeProbe.dll` — удалите его из `BepInEx\plugins\`: он патчит те же методы и не должен стоять вместе с Coop4Fix.
+5. Старые моды `PotatoPlease.Coop4Patch.dll` (v0.2) и `PotatoPlease.Coop4UIExpansion.dll` (v0.8) **не обязательны**: Coop4Fix работает без них и не трогает их, если они есть.
 
-## How to play
+## Как играть
 
-1. Host starts the game and creates the lobby as usual (New shift -> the "+" invite buttons).
-2. Host invites 3 friends through Steam.
-3. Guests accept the invite and enter the lobby.
-4. Host starts the shift - all four characters should appear in the same game.
+1. Хост запускает игру и создаёт лобби как обычно (новая смена → кнопки приглашения «+»).
+2. Хост приглашает троих друзей через Steam.
+3. Гости принимают приглашение и заходят в лобби.
+4. Хост запускает смену — все четыре персонажа должны появиться в одной игре.
 
-No environment variables or test tools are needed for normal play.
+Никаких переменных окружения и тестовых инструментов для обычной игры не нужно.
 
-## What you should see in the log
+## Что будет в логе
 
-Coop4Fix writes only a few lines; Steam IDs are masked:
+Coop4Fix пишет мало строк, SteamID маскируются:
 
 ```text
 [Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.1]
@@ -62,56 +62,68 @@ Coop4Fix writes only a few lines; Steam IDs are masked:
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.1 ready: up to 4 players per lobby.
 ```
 
-When the 3rd and 4th player join, the host logs one line each:
+При входе третьего и четвёртого игрока хост пишет по строке:
 
 ```text
-[Coop4Fix] Extra peer joined: peer=...4002 slot=2 tag=2 roster=2->3.
-[Coop4Fix] Extra peer joined: peer=...4004 slot=3 tag=3 roster=3->4.
+[Coop4Fix] Extra peer joined: peer=…4002 slot=2 tag=2 roster=2->3.
+[Coop4Fix] Extra peer joined: peer=…4004 slot=3 tag=3 roster=3->4.
 ```
 
-## Feedback and bug reports
+Ошибки выводятся не чаще первых пяти.
 
-Please use [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues) - a bug report template is pre-filled there.
+## Обратная связь и баги
 
-Useful info for any report:
+Пишите в [Issues](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/issues) — там уже готов шаблон баг-репорта.
 
-- mod version (from the ZIP name / `BepInEx\LogOutput.log`);
-- how many players were in the lobby and who was host;
-- what happened and what you expected;
-- logs: `BepInEx\LogOutput.log` (or `PotatoPlease_Coop4Fix_log.txt` produced by `collect-log.ps1` from the release ZIP).
+Что полезно указать:
 
-`collect-log.ps1` finds the game log automatically and copies only the mod lines:
+- версию мода (из имени ZIP или строки `[Coop4Fix] v... ready` в `BepInEx\LogOutput.log`);
+- сколько игроков было в лобби и кто был хостом;
+- что произошло и что вы ожидали;
+- логи: `BepInEx\LogOutput.log` (или `PotatoPlease_Coop4Fix_log.txt`, который делает `collect-log.ps1` из релизного архива).
+
+`collect-log.ps1` сам находит лог игры и копирует только строки модов:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-log.ps1
 ```
 
-## Building from source
+## Сборка из исходников
 
-Needs the .NET 6 SDK and an installed game with BepInEx 6:
+Нужны .NET 6 SDK и установленная игра с BepInEx 6:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-# or build only, without installing into the game:
+# или только собрать, без установки в игру:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -NoInstall
 ```
 
-`build.ps1` compiles `Coop4Fix\PotatoPlease.Coop4Fix.csproj` against the BepInEx DLLs in the game folder and installs `PotatoPlease.Coop4Fix.dll` into `BepInEx\plugins`.
+Для другого пути игры:
 
-Release archive:
+```powershell
+.\build.ps1 -BepInExDirectory "F:\SteamLibrary\steamapps\common\Potato Please\BepInEx"
+```
+
+`build.ps1` собирает `Coop4Fix\PotatoPlease.Coop4Fix.csproj` против DLL BepInEx из папки игры и (если не указан `-NoInstall`) кладёт `PotatoPlease.Coop4Fix.dll` в `BepInEx\plugins`, заодно удаляя оттуда старый `PotatoPlease.Coop4HandshakeProbe.dll`. Старые `Coop4Patch.dll` и `Coop4UIExpansion.dll` скрипт не трогает.
+
+Сборка релизного архива:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```
 
-The repository also contains `test\HandshakeProbe` (test-only stand helper, not part of the release) and `tools\` (local Couchlink stand scripts). They are not needed to play.
+В репозитории также лежат `test\HandshakeProbe` (тестовый помощник для стенда, в релиз не входит) и `tools\` (скрипты локального стенда Couchlink). Для игры они не нужны.
 
-## Notes
+## Откат
 
-- This is an unofficial community mod. It is not affiliated with, endorsed by, or sponsored by Golden Horn Studios.
-- Use at your own risk; see [LICENSE](LICENSE).
-- If you want to help translate the mod description or test a new game update, open an issue or a pull request.
+Закройте игру и удалите `PotatoPlease.Coop4Fix.dll` из `BepInEx/plugins`. Сохранения и файлы игры плагин не меняет.
 
-## License
+## Примечания
 
-[MIT](LICENSE) (c) 2026 z1o
+- Это неофициальный мод сообщества. Он не связан с Golden Horn Studios, не одобрен и не спонсируется ими.
+- Используйте на свой страх и риск; подробности в [LICENSE](LICENSE).
+- Если хотите помочь с переводом описания или протестировать обновление игры — создайте issue или pull request.
+
+## Лицензия
+
+[MIT](LICENSE) © 2026 z1o
