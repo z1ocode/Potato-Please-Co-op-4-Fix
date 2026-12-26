@@ -1,6 +1,11 @@
-# Potato Please Co-op 4 — Coop4 Fix v1.0.1
+# Potato Please Co-op 4 Fix (Coop4Fix) v1.0.1
 
 Постоянный патч для Potato Please (BepInEx 6 / IL2CPP), который снимает жёсткий лимит игры в 2 игрока и позволяет играть вчетвером в одном лобби.
+
+- **Скачать:** [Releases](https://github.com/z1ocode/potato-please-coop4/releases/latest) → `PotatoPlease_Coop4Fix_v1.0.1.zip`
+- **English:** [README.md](README.md)
+- **История изменений:** [CHANGELOG.md](CHANGELOG.md)
+- **Обратная связь и баги:** [Issues](https://github.com/z1ocode/potato-please-coop4/issues)
 
 ## Что исправляет
 
@@ -82,6 +87,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-log.ps1
 ```
 
 Скрипт соберёт строки плагина и старых модов в `PotatoPlease_Coop4Fix_log.txt`.
+
+## Обратная связь
+
+Ошибки и пожелания — в [Issues](https://github.com/z1ocode/potato-please-coop4/issues) (шаблон баг-репорта уже там). К отчёту приложите:
+- версию мода (из имени ZIP или строки `[Coop4Fix] v... ready` в логе);
+- сколько было игроков и кто был хостом;
+- что произошло и что ожидалось;
+- `PotatoPlease_Coop4Fix_log.txt` (или `BepInEx\LogOutput.log`) с хоста и гостей.
+
+## Лицензия
+
+[MIT](LICENSE) © 2026 z1ocode. Неофициальный мод сообщества; не связан с Golden Horn Studios.
 
 ## Откат
 

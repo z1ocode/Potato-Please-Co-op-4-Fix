@@ -89,10 +89,10 @@ if (-not $OutFile) {
 
 $pattern = 'Coop4Fix|HandshakeProbe|Potato Please Co-op 4 Patch|Coop4Patch|STEAM LOBBY LIMIT|Potato Please Coop4 UI Patch|Potato Please Coop4 Handshake Probe'
 $hits = Select-String -Path $LogPath -Pattern $pattern -Encoding UTF8
-if (-not $hits) { throw "No probe lines found in $LogPath" }
+if (-not $hits) { throw "No Coop4Fix/mod lines found in $LogPath" }
 
 "Source log: $LogPath" | Set-Content -Path $OutFile -Encoding UTF8
-"Probe lines: $($hits.Count)" | Add-Content -Path $OutFile -Encoding UTF8
+"Matched lines: $($hits.Count)" | Add-Content -Path $OutFile -Encoding UTF8
 $hits | ForEach-Object { $_.Line } | Add-Content -Path $OutFile -Encoding UTF8
 
 "Found log: $LogPath"

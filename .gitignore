@@ -1,6 +1,7 @@
 # Build output
 bin/
 obj/
+dist/
 
 # Collected logs
 *_log.txt

@@ -1,0 +1,84 @@
+name: Bug report
+description: Something does not work with Coop4Fix (lobby, slots, missing players, crash, etc.)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in as much as you can - it makes fixing much faster.
+        Screenshots of the lobby / game are welcome too (just drag them into the "What happened" field).
+  - type: input
+    id: mod-version
+    attributes:
+      label: Coop4Fix version
+      description: From the ZIP file name or the "[Coop4Fix] v... ready" line in BepInEx\LogOutput.log
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: players
+    attributes:
+      label: How many players were in the lobby?
+      options:
+        - "2"
+        - "3"
+        - "4"
+        - "Other / not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role when the problem happened
+      options:
+        - Host
+        - Guest
+        - Both / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does the problem happen?
+      options:
+        - Steam lobby / invitation itself
+        - Co-op lobby (slots, avatars, names, missing players)
+        - In-game (characters, sync, tasks, progress)
+        - Game crash / freeze / disconnect
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened and what did you expect?
+      description: What did you see, and what should have happened instead?
+      placeholder: "Example: I hosted, invited 3 friends. Player 3 sees only the host in the lobby..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Host creates a lobby
+        2. Guests join...
+        3. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Attach `BepInEx\LogOutput.log` (or `PotatoPlease_Coop4Fix_log.txt` made by `collect-log.ps1`) for the host AND each guest involved.
+        On the host, the `Player.log` from `%USERPROFILE%\AppData\LocalLow\GoldenHorn\PotatoPlease\` also helps for crashes.
+      placeholder: Drag files here or paste the relevant lines.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: The old test plugin `PotatoPlease.Coop4HandshakeProbe.dll` is NOT in BepInEx\plugins
+          required: true
+        - label: Every player in the session has the same Coop4Fix version and BepInEx 6 (not BepInEx 5)
+          required: true

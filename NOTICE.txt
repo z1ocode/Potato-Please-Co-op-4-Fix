@@ -1,3 +1,16 @@
-Experimental diagnostic source for Potato Please (Unity IL2CPP).
-Read-only: this plugin logs the Steam/CoopSession handshake and roster state. It does not change gameplay data, rosters, Steam lobby limits, or UI arrays.
-Build locally against the game's installed BepInEx/Il2CppInterop assemblies.
+Potato Please Co-op 4 Fix (Coop4Fix)
+Copyright (c) 2026 z1ocode
+Licensed under the MIT License - see LICENSE.
+
+This is an unofficial community mod. It is not affiliated with, endorsed by,
+or sponsored by Golden Horn Studios. Potato Please and its assets belong to
+their respective owners.
+
+Build-time dependencies (not bundled in the release archive, installed by the
+user separately):
+  - BepInEx 6 (https://github.com/BepInEx/BepInEx) - LGPL-2.1
+  - Harmony (0Harmony, shipped with BepInEx) - MIT
+  - Il2CppInterop (shipped with BepInEx) - MIT
+
+The release archive contains only PotatoPlease.Coop4Fix.dll (this project) and
+documentation files. No game files are redistributed.
