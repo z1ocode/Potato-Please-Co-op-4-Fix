@@ -5,7 +5,7 @@ Play **Potato Please** co-op with up to **4 players** in one lobby instead of th
 [![Latest release](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> `PotatoPlease_Coop4Fix_vX.Y.Z.zip`
+- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> [`PotatoPlease_Coop4Fix_v1.0.1.zip`](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/download/v1.0.1/PotatoPlease_Coop4Fix_v1.0.1.zip)
 - **Mirror:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **Русский:** [README.md](README.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
