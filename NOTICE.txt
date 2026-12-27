@@ -12,5 +12,10 @@ user separately):
   - Harmony (0Harmony, shipped with BepInEx) - MIT
   - Il2CppInterop (shipped with BepInEx) - MIT
 
-The release archive contains only PotatoPlease.Coop4Fix.dll (this project) and
-documentation files. No game files are redistributed.
+The release archive contains:
+  - BepInEx\plugins\PotatoPlease.Coop4Fix.dll (this project)
+  - BepInEx\plugins\PotatoPlease.Coop4Patch.dll (legacy v0.2, bundled unmodified)
+  - BepInEx\plugins\PotatoPlease.Coop4UIExpansion.dll (legacy v0.8, bundled unmodified)
+  - documentation files and collect-log.ps1
+
+No game files are redistributed.

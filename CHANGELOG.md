@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-26
+
+- Release archive now bundles all three plugins in `BepInEx\plugins\`: `PotatoPlease.Coop4Fix.dll` v1.0.2 plus the unmodified `PotatoPlease.Coop4Patch.dll` v0.2 and `PotatoPlease.Coop4UIExpansion.dll` v0.8 (required for the full 4-player lobby).
+- Silences the repeated legacy `Coop4UIExpansion` v0.8 log spam (`[ClickProbe] Extra seat click listener already wired...`); the old DLL is left untouched and its other messages pass through.
+
 ## 1.0.1 - 2026-12-25
 
 - Fixed clients reading only the first 2 players from the roster (`ReadRoster`): the 3rd/4th player was missing from the client roster and lobby slots/avatars could be mixed up.

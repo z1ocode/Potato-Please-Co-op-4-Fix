@@ -5,7 +5,7 @@ Play **Potato Please** co-op with up to **4 players** in one lobby instead of th
 [![Latest release](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> [`PotatoPlease_Coop4Fix_v1.0.1.zip`](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/download/v1.0.1/PotatoPlease_Coop4Fix_v1.0.1.zip)
+- **Download:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) -> [`PotatoPlease_Coop4Fix_v1.0.2.zip`](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/download/v1.0.2/PotatoPlease_Coop4Fix_v1.0.2.zip)
 - **Mirror:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **Русский:** [README.md](README.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
@@ -35,9 +35,12 @@ The plugin only patches these methods at runtime. It does not modify game files,
 
 1. Install BepInEx 6 into the game folder once (if you do not have it yet): download `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.*.zip`, extract it into `...\steamapps\common\Potato Please\`, and run the game once so BepInEx generates its folders.
 2. Close the game on all PCs.
-3. Download the latest release ZIP and copy `BepInEx\plugins\PotatoPlease.Coop4Fix.dll` into `...\Potato Please\BepInEx\plugins\` on every PC.
+3. Download the latest release ZIP and copy **all files** from its `BepInEx\plugins\` folder into `...\Potato Please\BepInEx\plugins\` on every PC. The archive contains three plugins:
+   - `PotatoPlease.Coop4Fix.dll` — lobby/roster/team fixes (v1.0.2);
+   - `PotatoPlease.Coop4Patch.dll` — legacy `Coop4Patch` v0.2 (Steam lobby member limit / `MaxPlayers`);
+   - `PotatoPlease.Coop4UIExpansion.dll` — legacy `Coop4UIExpansion` v0.8 (4-seat lobby UI).
+   If those two older DLLs were already in `plugins`, replace them with the bundled copies. Without them the 4-player lobby does not work fully.
 4. If you previously used the test plugin `PotatoPlease.Coop4HandshakeProbe.dll`, delete it from `BepInEx\plugins\` - it patches the same methods and must not be used together with Coop4Fix.
-5. The older community mods `PotatoPlease.Coop4Patch.dll` (v0.2) and `PotatoPlease.Coop4UIExpansion.dll` (v0.8) are **optional**: Coop4Fix works without them, and it does not touch them if they are present.
 
 ## How to play
 
@@ -53,14 +56,16 @@ No environment variables or test tools are needed for normal play.
 Coop4Fix writes only a few lines; Steam IDs are masked:
 
 ```text
-[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.1]
+[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.2]
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined(ICoopTransport transport, UInt64 peer).
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Byte FreeSlot().
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void ReadRoster(BinaryReader reader).
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_TeamSize().
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_MaxPlayers().
-[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.1 ready: up to 4 players per lobby.
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.2 ready: up to 4 players per lobby.
 ```
+
+Coop4Fix also silences the repeated `[ClickProbe] ... already wired` spam that the bundled legacy `PotatoPlease.Coop4UIExpansion.dll` v0.8 writes while refreshing the lobby (the old DLL itself is not modified).
 
 When the 3rd and 4th player join, the host logs one line each:
 
@@ -103,6 +108,8 @@ Release archive:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```
+
+`package.ps1` puts the fresh `PotatoPlease.Coop4Fix.dll` plus the unmodified `legacy\PotatoPlease.Coop4Patch.dll` and `legacy\PotatoPlease.Coop4UIExpansion.dll` into `BepInEx\plugins\` in the archive.
 
 The repository also contains `test\HandshakeProbe` (test-only stand helper, not part of the release) and `tools\` (local Couchlink stand scripts). They are not needed to play.
 

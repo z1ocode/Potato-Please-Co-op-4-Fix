@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using BepInEx;
+using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 
@@ -21,7 +23,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "community.potatoplease.coop4fix";
     public const string PluginName = "Potato Please Coop4 Fix";
-    public const string PluginVersion = "1.0.1";
+    public const string PluginVersion = "1.0.2";
 
     private const int MaxCoopPlayers = 4;
 
@@ -58,11 +60,97 @@ public sealed class Plugin : BasePlugin
             }
 
             PatchCoreFix();
+            StartLegacyUiSpamFilter();
             Log.LogInfo($"[Coop4Fix] v{PluginVersion} ready: up to {MaxCoopPlayers} players per lobby.");
         }
         catch (Exception ex)
         {
             Log.LogError("[Coop4Fix] Initialization failed: " + ex);
+        }
+    }
+
+    private static void StartLegacyUiSpamFilter()
+    {
+        try
+        {
+            var thread = new Thread(LegacyUiSpamFilterLoop)
+            {
+                IsBackground = true,
+                Name = "Coop4Fix legacy UI log filter"
+            };
+            thread.Start();
+        }
+        catch (Exception ex)
+        {
+            _plugin?.Log.LogDebug("[Coop4Fix] Legacy UI log filter not started: " + ex.Message);
+        }
+    }
+
+    private static void LegacyUiSpamFilterLoop()
+    {
+        try
+        {
+            var deadline = Environment.TickCount64 + 15000;
+            while (Environment.TickCount64 < deadline)
+            {
+                foreach (var source in Logger.Sources.ToArray())
+                {
+                    if (source is LegacyUiLogSource) continue;
+                    if (source.SourceName == null
+                        || source.SourceName.IndexOf("Coop4 UI Patch", StringComparison.OrdinalIgnoreCase) < 0)
+                        continue;
+
+                    var filtered = new LegacyUiLogSource(source);
+                    Logger.Sources.Remove(source);
+                    Logger.Sources.Add(filtered);
+                    _plugin?.Log.LogInfo("[Coop4Fix] Suppressed repeated legacy Coop4UIExpansion ClickProbe log lines.");
+                    return;
+                }
+                Thread.Sleep(100);
+            }
+        }
+        catch
+        {
+            // Optional compatibility filter; never let it affect plugin startup.
+        }
+    }
+
+    /// <summary>
+    /// Wraps the legacy Coop4UIExpansion v0.8 log source. That plugin logs
+    /// "[ClickProbe] Extra seat click listener already wired" for both extra
+    /// seats on every lobby Refresh; those lines are dropped while warnings,
+    /// errors and one-off diagnostics pass through unchanged.
+    /// </summary>
+    private sealed class LegacyUiLogSource : ILogSource
+    {
+        private readonly ILogSource _inner;
+
+        public LegacyUiLogSource(ILogSource inner)
+        {
+            _inner = inner;
+            _inner.LogEvent += OnInnerLogEvent;
+        }
+
+        public string SourceName => _inner.SourceName;
+
+        public event EventHandler<LogEventArgs>? LogEvent;
+
+        public void Dispose()
+        {
+            _inner.LogEvent -= OnInnerLogEvent;
+        }
+
+        private void OnInnerLogEvent(object? sender, LogEventArgs e)
+        {
+            if (IsLegacyUiSpam(e.Data)) return;
+            LogEvent?.Invoke(this, new LogEventArgs(e.Data, e.Level, this));
+        }
+
+        private static bool IsLegacyUiSpam(object? data)
+        {
+            return data is string text
+                && text.IndexOf("[ClickProbe]", StringComparison.Ordinal) >= 0
+                && text.IndexOf("already wired", StringComparison.OrdinalIgnoreCase) >= 0;
         }
     }
 

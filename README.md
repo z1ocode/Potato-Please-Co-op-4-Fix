@@ -5,7 +5,7 @@
 [![Последний релиз](https://img.shields.io/github/v/release/z1ocode/Potato-Please-Co-op-4-Fix?label=download)](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Скачать:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) → [`PotatoPlease_Coop4Fix_v1.0.1.zip`](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/download/v1.0.1/PotatoPlease_Coop4Fix_v1.0.1.zip)
+- **Скачать:** [Releases](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/latest) → [`PotatoPlease_Coop4Fix_v1.0.2.zip`](https://github.com/z1ocode/Potato-Please-Co-op-4-Fix/releases/download/v1.0.2/PotatoPlease_Coop4Fix_v1.0.2.zip)
 - **Зеркало:** [Nexus Mods](https://www.nexusmods.com/potatoplease/mods/11)
 - **English:** [README_EN.md](README_EN.md)
 - **История изменений:** [CHANGELOG.md](CHANGELOG.md)
@@ -35,9 +35,12 @@
 
 1. Если BepInEx 6 ещё не установлен: скачайте `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.*.zip`, распакуйте в `...\steamapps\common\Potato Please\` и один раз запустите игру, чтобы BepInEx создал свои папки.
 2. Полностью закройте игру на всех ПК.
-3. Скачайте последний релизный ZIP и положите `BepInEx\plugins\PotatoPlease.Coop4Fix.dll` в `...\Potato Please\BepInEx\plugins\` на каждом ПК.
+3. Скачайте последний релизный ZIP и скопируйте **всё содержимое** его папки `BepInEx\plugins\` в `...\Potato Please\BepInEx\plugins\` на каждом ПК. В архиве три плагина:
+   - `PotatoPlease.Coop4Fix.dll` — исправления лобби/ростера/команды (v1.0.2);
+   - `PotatoPlease.Coop4Patch.dll` — старый `Coop4Patch` v0.2 (лимит участников Steam-лобби / `MaxPlayers`);
+   - `PotatoPlease.Coop4UIExpansion.dll` — старый `Coop4UIExpansion` v0.8 (интерфейс лобби на 4 места).
+   Если эти два старых DLL уже лежали в `plugins` — замените их файлами из архива. Без них четырёхместное лобби работает не полностью.
 4. Если раньше ставили тестовый `PotatoPlease.Coop4HandshakeProbe.dll` — удалите его из `BepInEx\plugins\`: он патчит те же методы и не должен стоять вместе с Coop4Fix.
-5. Старые моды `PotatoPlease.Coop4Patch.dll` (v0.2) и `PotatoPlease.Coop4UIExpansion.dll` (v0.8) **не обязательны**: Coop4Fix работает без них и не трогает их, если они есть.
 
 ## Как играть
 
@@ -53,14 +56,16 @@
 Coop4Fix пишет мало строк, SteamID маскируются:
 
 ```text
-[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.1]
+[Info   :   BepInEx] Loading [Potato Please Coop4 Fix 1.0.2]
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void PotatoPeeler_Net_ICoopTransportSink_OnPeerJoined(ICoopTransport transport, UInt64 peer).
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Byte FreeSlot().
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Void ReadRoster(BinaryReader reader).
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_TeamSize().
 [Info   :Potato Please Coop4 Fix] [Coop4Fix] Patched Int32 get_MaxPlayers().
-[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.1 ready: up to 4 players per lobby.
+[Info   :Potato Please Coop4 Fix] [Coop4Fix] v1.0.2 ready: up to 4 players per lobby.
 ```
+
+Coop4Fix дополнительно глушит повторяющийся спам `[ClickProbe] ... already wired`, который пишет старый `PotatoPlease.Coop4UIExpansion.dll` v0.8 из архива при обновлении лобби (сам старый DLL не изменяется).
 
 При входе третьего и четвёртого игрока хост пишет по строке:
 
@@ -112,11 +117,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -NoInstall
 powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```
 
+`package.ps1` кладёт в `BepInEx\plugins\` архива свежий `PotatoPlease.Coop4Fix.dll`, а также неизменённые `legacy\PotatoPlease.Coop4Patch.dll` и `legacy\PotatoPlease.Coop4UIExpansion.dll`.
+
 В репозитории также лежат `test\HandshakeProbe` (тестовый помощник для стенда, в релиз не входит) и `tools\` (скрипты локального стенда Couchlink). Для игры они не нужны.
 
 ## Откат
 
-Закройте игру и удалите `PotatoPlease.Coop4Fix.dll` из `BepInEx/plugins`. Сохранения и файлы игры плагин не меняет.
+Закройте игру и удалите `PotatoPlease.Coop4Fix.dll` из `BepInEx/plugins`. Сохранения и файлы игры плагин не меняет. Для полного возврата к ванильной версии удалите также `PotatoPlease.Coop4Patch.dll` и `PotatoPlease.Coop4UIExpansion.dll`, если они стоят.
 
 ## Примечания
 

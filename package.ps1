@@ -26,6 +26,12 @@ $pluginsDir = Join-Path $stage 'BepInEx\plugins'
 New-Item -ItemType Directory -Force -Path $pluginsDir | Out-Null
 
 Copy-Item $dll (Join-Path $pluginsDir 'PotatoPlease.Coop4Fix.dll')
+$legacyDlls = @('PotatoPlease.Coop4Patch.dll', 'PotatoPlease.Coop4UIExpansion.dll')
+foreach ($name in $legacyDlls) {
+    $src = Join-Path $PSScriptRoot (Join-Path 'legacy' $name)
+    if (!(Test-Path $src)) { throw "Bundled legacy plugin not found: $src" }
+    Copy-Item $src (Join-Path $pluginsDir $name)
+}
 foreach ($name in @('README.md', 'README_EN.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE.txt', 'collect-log.ps1')) {
     $src = Join-Path $PSScriptRoot $name
     if (Test-Path $src) { Copy-Item $src $stage }
